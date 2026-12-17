@@ -2,16 +2,16 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: "/jobs",
+    id: "/",
     name: "Division Eight Office",
-    short_name: "Division Eight Office",
-    description: "Division Eight Windows & Doors: jobs, leads and contacts.",
-    start_url: "/jobs",
+    short_name: "Div 8",
+    description: "Private office tools for Division Eight Windows & Doors staff.",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: "#000000",
+    background_color: "#0a0c11",
+    theme_color: "#0a0c11",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

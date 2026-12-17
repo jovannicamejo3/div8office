@@ -1,38 +1,325 @@
 @import "tailwindcss";
 
-/* Brand from div8windowsanddoors.com: orange #FF8200, peach #FFF3E6,
-   text #474747, Spline Sans, square buttons with an orange glow. */
+/* Light theme is a class on <html>, set before first paint (see layout.tsx). */
+@custom-variant light (&:where(.light, .light *));
+
+/* Division Eight portal tokens (docs/design/design-brief.md).
+   Dark is the default ground; .light swaps grounds, same layout. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0c11;
+  --ink: #f2f3f8;
+  --mute: #a9afbc;              /* 8.7:1 on --bg */
+  --card: rgba(16, 18, 27, 0.92);
+  --panel: #12141b;             /* solid surface for tool screens and forms */
+  --line: rgba(242, 243, 248, 0.09);
+  --field: #171a23;             /* solid, so field text never sits on glass */
+  --field-line: rgba(242, 243, 248, 0.34); /* 3:1+ boundary for form fields */
+  --glow: rgba(255, 130, 0, 0.18);
+  --scrim: rgba(5, 6, 10, 0.55);
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: #f6f6f8;
+  --ink: #17181d;
+  --mute: #474747;              /* brand gray, 8.9:1 on --bg */
+  --card: rgba(255, 255, 255, 0.94);
+  --panel: #ffffff;
+  --line: rgba(23, 24, 29, 0.1);
+  --field: #ffffff;
+  --field-line: rgba(23, 24, 29, 0.42);
+  --glow: rgba(255, 130, 0, 0.14);
+  --scrim: rgba(20, 22, 28, 0.35);
+}
+
 @theme inline {
-  --font-sans: var(--font-spline-sans);
+  --font-sans: var(--font-spline-sans), system-ui, sans-serif;
   --color-brand: #ff8200;
-  --color-brand-dark: #e67500;
-  --color-brand-soft: #fff3e6;
-  --color-ink: #474747;
-  --color-line: #e0e0e0;
+  --color-brand-hi: #ffa53d;
+  --color-brand-lo: #e06e00;
+  --color-on-brand: #1a0d00;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+html {
+  background: var(--bg);
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  transition: background-color 0.4s, color 0.3s;
 }
 
 h1, h2, h3 {
-  color: #111111;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
+}
+
+/* In the base layer so component rules (like the current tile's badge) can override it. */
+@layer base {
+  kbd {
+    font: 600 12px var(--font-spline-sans), sans-serif;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--field-line);
+    color: var(--mute);
+  }
 }
 
 @layer components {
+  /* GlassCard: decoration only. Its fill is near-opaque so text on it keeps contrast. */
+  .glass {
+    position: relative;
+    border-radius: 22px;
+    background: var(--card);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.45),
+      0 0 0 1px var(--line),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 0%), var(--glow), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glass:hover::before {
+    opacity: 1;
+  }
+
+  /* GlowButton: glossy 3-stop gradient, lifts on hover, presses on click */
+  .glow-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    font-weight: 600;
+    color: var(--color-on-brand);
+    background: linear-gradient(180deg, #ffa53d 0%, #ff8200 55%, #e06e00 100%);
+    box-shadow:
+      0 10px 26px -8px rgba(255, 130, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 0 0 1px rgba(200, 95, 0, 0.6);
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    cursor: pointer;
+  }
+  .glow-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 14px 30px -8px rgba(255, 130, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 0 0 1px rgba(200, 95, 0, 0.6);
+  }
+  .glow-btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .glow-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .glow-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .glow-btn svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+  }
+  .glow-btn:hover svg {
+    transform: translateX(3px);
+  }
+  .glow-btn[data-busy="true"] {
+    pointer-events: none;
+  }
+  .glow-btn[data-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    animation: d8-shine 0.9s linear infinite;
+  }
+
+  /* Pill button (menu footer, secondary actions) */
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--field-line);
+    background: var(--field);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    transition: border-color 0.15s, transform 0.15s;
+    cursor: pointer;
+  }
+  .pill-btn:hover {
+    border-color: rgba(255, 130, 0, 0.6);
+  }
+  .pill-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Square icon button (storm, sound, theme, close) */
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    border: 1px solid var(--field-line);
+    background: var(--field);
+    color: var(--ink);
+    transition: transform 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    border-color: rgba(255, 130, 0, 0.6);
+  }
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+  .icon-btn[aria-pressed="true"] {
+    background: rgba(255, 130, 0, 0.16);
+    border-color: rgba(255, 130, 0, 0.7);
+    box-shadow: 0 0 0 4px rgba(255, 130, 0, 0.12);
+    color: var(--color-brand);
+  }
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Menu tile: hairline, faint top light, lifts with an orange glow */
+  .tool-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 0 14px 0 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)), var(--panel);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .tool-tile:hover,
+  .tool-tile:focus-visible {
+    transform: translateY(-2px);
+    border-color: rgba(255, 130, 0, 0.55);
+    outline: 0;
+    box-shadow: 0 12px 26px -16px rgba(255, 130, 0, 0.6);
+  }
+  .tool-tile:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 130, 0, 0.45);
+  }
+  .tool-tile:active {
+    transform: scale(0.98);
+  }
+  .tool-tile svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tool-tile[aria-current="page"] {
+    color: var(--color-on-brand);
+    border-color: transparent;
+    background: linear-gradient(180deg, #ffa53d, #ff8200 60%, #e06e00);
+    box-shadow: 0 10px 26px -8px rgba(255, 130, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .tool-tile[aria-current="page"] svg {
+    stroke: var(--color-on-brand);
+  }
+  .tool-tile[aria-current="page"] kbd {
+    color: var(--color-on-brand);
+    border-color: rgba(26, 13, 0, 0.35);
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  /* Solid surfaces for tool screens: glass never sits behind small text */
   .card {
-    @apply rounded-2xl border border-line bg-white;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
   }
-  /* 16px text stops iOS Safari zooming into fields on focus */
+
+  /* High-contrast form field (16px text so iOS doesn't zoom) */
   .input {
-    @apply block w-full rounded-2xl border border-line bg-white px-4 py-3 text-base text-black placeholder:text-neutral-400 focus:border-brand focus:shadow-[0_0_0_4px_rgba(255,130,0,0.16)] focus:outline-none;
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--field-line);
+    background: var(--field);
+    color: var(--ink);
+    padding: 12px 14px;
+    font-size: 16px;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .btn-primary {
-    @apply inline-flex items-center justify-center bg-brand px-5 py-3 text-sm font-semibold text-black shadow-[0_18px_42px_-22px_rgba(255,130,0,0.65)] transition-colors hover:bg-brand-dark disabled:opacity-60;
+  .input::placeholder {
+    color: var(--mute);
+    opacity: 0.85;
   }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center border border-black px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-brand-soft;
+  .input:focus {
+    outline: 0;
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 4px rgba(255, 130, 0, 0.16);
+  }
+
+}
+
+@keyframes d8-shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes d8-float {
+  50% { transform: translateY(-6px); }
+}
+
+/* Respect reduced motion everywhere CSS animates. Motion (Framer Motion) is
+   set to reducedMotion="user" and the canvas draws one still frame. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
