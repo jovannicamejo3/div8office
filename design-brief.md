@@ -1,4 +1,6 @@
-# Division Eight site: design brief for Claude Code
+# Division Eight office portal: design brief for Claude Code
+
+This is an **internal office site, not a public website**. Staff open it with an access key sent to them by email; every tool sits behind that key.
 
 Reference feel: the inkstudents.xyz sign-in screen (studied Dec 17 2026). Copy the *feel*, never its text, logo or brand. Working prototype: `index.html` in this folder.
 
@@ -12,7 +14,7 @@ Reference feel: the inkstudents.xyz sign-in screen (studied Dec 17 2026). Copy t
 2. **Night sky behind it**: soft light rays from the top center, a colored glow, and a canvas of slow drifting particles (theirs is snow; ours is dust plus optional storm rain, which suits impact windows).
 3. **Glowing app-icon tile** above the headline, with two faint concentric rounded rings and a slow float.
 4. **Huge bold headline** (~72px), short gray subline.
-5. **Segmented input boxes** (theirs is a key; ours is a 5-digit ZIP) with auto-advance, backspace-to-previous, paste-to-fill, and an orange focus ring `0 0 0 4px rgba(255,130,0,.16)`.
+5. **Segmented key boxes**: a fixed `D8` prefix box, then three 4-character boxes (`D8-XXXX-XXXX-XXXX`) with auto-advance, backspace-to-previous, paste-to-fill, and an orange focus ring `0 0 0 4px rgba(255,130,0,.16)`.
 6. **Glossy gradient button**: vertical 3-stop gradient, inset top highlight `inset 0 1px 0 rgba(255,255,255,.4)`, colored drop glow, lifts 1px on hover, presses down on click.
 7. **Pill chips** under the card, and small square icon buttons top right (effects toggle, sound, theme).
 8. **Snappy timing**: almost everything is 0.15s (color, border, shadow, transform). Bigger moves (step changes, the sliding segment pill) use ~0.35s with a slight overshoot curve.
@@ -29,13 +31,19 @@ No top nav links and no bottom pill. A **Menu** button (top left, shows a `M` ke
 - Keyboard: `M` toggles, `/` focuses search, number keys jump to a page, `Esc` closes. Focus returns to the Menu button on close.
 - Slide-in uses ~0.45s with a soft ease-out; everything inside keeps the 0.15s snappy hovers.
 
+## Access keys (how the real sign-in should work)
+- Admin page to create a key per person, email it with Resend, and revoke it any time. Store only a hash of each key in Supabase, never the key itself.
+- A valid key sets a long-lived, httpOnly session cookie so people don't re-enter it every visit. Wrong keys get a short shake and a rate limit.
+- Every page and API route checks the session server-side (Next.js middleware). Add `noindex` and keep the site out of search engines.
+- Simpler alternative worth considering: Supabase magic-link email sign-in does the same job with less custom code.
+
 ## Rules
-- Estimate form stays high-contrast and readable; glass is decoration, never behind small text.
+- Forms and tool screens stay high-contrast and readable; glass is decoration, never behind small text.
 - Respect `prefers-reduced-motion` (stop canvas, transitions).
 - Mobile first: test the card at 375px wide.
-- Build the hero page first, check it on a phone, then roll the style to other pages.
+- Build the sign-in screen and sidebar shell first, check it on a phone and an iPad, then add tools one at a time.
 
 ## Prompt to paste into Claude Code
 Put `index.html` and this file in the repo under `docs/design/`, then send:
 
-> Read `docs/design/design-brief.md` and open `docs/design/index.html` (a working prototype). Rebuild this look in our Next.js + Tailwind app using Framer Motion for the step transitions, the segmented pill and the sidebar slide-in. Make reusable components: `GlassCard`, `GlowButton`, `SegmentedControl`, `DigitInput` (ZIP boxes), `SideMenu` (with search, grouped numbered tiles and keyboard shortcuts), and a canvas `SkyBackground` with dust and an optional storm-rain mode. Use the brand tokens in the brief (orange #FF8200, Spline Sans) and the real logo files from div8windowsanddoors.com in `/public`. Build the homepage hero with the 3-step estimate card first and save leads to Supabase. Keep every form field high-contrast, respect prefers-reduced-motion, and check it at 375px wide before moving on.
+> Read `docs/design/design-brief.md` and open `docs/design/index.html` (a working prototype). Rebuild this look in our Next.js + Tailwind app using Framer Motion for the sign-in to dashboard transition and the sidebar slide-in. Make reusable components: `GlassCard`, `GlowButton`, `KeyInput` (D8 key boxes), `SideMenu` (with search, grouped numbered tiles and keyboard shortcuts), and a canvas `SkyBackground` with dust and an optional storm-rain mode. Use the brand tokens in the brief (orange #FF8200, Spline Sans) and the real logo files from div8windowsanddoors.com in `/public`. This is a private staff portal: build the key sign-in screen (`KeyInput` with the D8 prefix, hashed keys in Supabase, session cookie, middleware protecting every route) and the sidebar shell first, with placeholder pages for each tool in the menu. Keep every form field high-contrast, respect prefers-reduced-motion, and check it at 375px wide before moving on.

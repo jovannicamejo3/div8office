@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Division Eight glass prototype</title>
-<meta name="claude:search" content="A dark, frosted-glass landing page prototype for an impact windows and doors company. Visitors start an estimate in a glowing glass card, step through project details and contact info, and can toggle storm rain, ambient sound and light or dark theme. A menu button opens a full glass sidebar with search, grouped numbered page tiles and keyboard shortcuts. It looks like a premium app sign-in screen with a night sky, light rays and orange accents.">
+<title>Division Eight office portal</title>
+<meta name="claude:search" content="A private office portal prototype for an impact windows and doors company. Staff sign in with an emailed access key in segmented boxes on a dark frosted-glass card, then open office tools such as sign-offs, daily logs, leads and estimates from a slide-in sidebar with search and numbered tiles. It looks like a premium app sign-in screen with a night sky, light rays, optional storm rain and orange accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,32 +46,9 @@ h1{font-weight:700;font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spac
 .card{position:relative;width:min(100%,460px);text-align:left;padding:22px;border-radius:22px;background:var(--card);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px -20px rgba(0,0,0,.45),0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 45%);opacity:0;transition:opacity .3s}
 .card:hover::before{opacity:1}
-.steps{display:flex;gap:6px;margin-bottom:18px}
-.steps i{height:4px;flex:1;border-radius:4px;background:var(--line);transition:background-color .35s}
-.steps i.on{background:var(--o)}
-.pane{display:none}
-.pane.on{display:block;animation:in .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}}
 label.l{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:var(--field);border:1px solid var(--line);position:relative;margin-bottom:16px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{position:relative;z-index:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;transition:color .15s}
-.seg .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 20px)/3);border-radius:10px;background:linear-gradient(180deg,rgba(255,130,0,.22),rgba(255,130,0,.12));box-shadow:inset 0 0 0 1px rgba(255,130,0,.45);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.seg input:checked+label{color:var(--ink)}
-.seg input:focus-visible+label{outline:2px solid var(--o);outline-offset:2px}
-.row{display:flex;gap:10px;align-items:center;margin-bottom:16px}
-.stepper{display:flex;align-items:center;border-radius:14px;border:1px solid var(--line);background:var(--field)}
-.stepper button{width:44px;height:44px;border:0;background:none;font-size:20px;border-radius:14px;transition:background-color .15s,transform .15s}
-.stepper button:hover{background:var(--field)}.stepper button:active{transform:scale(.88)}
-.stepper output{width:44px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
-.row small{color:var(--mute);font-size:13px}
-.zip{display:flex;gap:6px;margin-bottom:6px}
-.zip input{width:100%;height:50px;text-align:center;font:600 18px "Spline Sans",sans-serif;color:var(--ink);border-radius:12px;border:1px solid var(--line);background:var(--field);outline:0;transition:border-color .15s,box-shadow .15s,background-color .15s}
-.zip input:focus{border-color:rgba(255,130,0,.6);box-shadow:0 0 0 4px rgba(255,130,0,.16);background:rgba(255,130,0,.05)}
-.zip input.ok{border-color:rgba(255,130,0,.35)}
 .hint{font-size:13px;color:var(--mute);margin:0 0 16px}
-.f{width:100%;height:48px;padding:0 14px;margin-bottom:10px;font:16px "Spline Sans",sans-serif;color:var(--ink);border-radius:12px;border:1px solid var(--line);background:var(--field);outline:0;transition:border-color .15s,box-shadow .15s}
-.f:focus{border-color:rgba(255,130,0,.6);box-shadow:0 0 0 4px rgba(255,130,0,.16)}
 .go{width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;font-weight:600;color:#1a0d00;background:linear-gradient(180deg,#ffa53d 0%,#ff8200 55%,#e06e00 100%);box-shadow:0 10px 26px -8px rgba(255,130,0,.75),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(200,95,0,.6);transition:transform .15s,box-shadow .15s,opacity .15s;position:relative;overflow:hidden}
 .go:hover{transform:translateY(-1px);box-shadow:0 14px 30px -8px rgba(255,130,0,.85),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(200,95,0,.6)}
 .go:active{transform:translateY(1px) scale(.985)}
@@ -79,40 +56,8 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
 .go svg{width:16px;height:16px;transition:transform .2s}.go:hover svg{transform:translateX(3px)}
 .go.busy{pointer-events:none}.go.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);animation:shine .9s linear infinite}
 @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.back{background:none;border:0;color:var(--mute);font-size:14px;padding:10px 0 0;width:100%}
-.back:hover{color:var(--ink)}
-.done{text-align:center;padding:8px 0}
-.check{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(255,130,0,.14);box-shadow:0 0 0 8px rgba(255,130,0,.06)}
-.check svg{width:30px;height:30px;stroke:var(--o);stroke-width:2.4;fill:none;stroke-dasharray:40;stroke-dashoffset:40}
-.pane.on .check svg{animation:draw .6s .15s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.done h3{margin:0 0 6px;font-size:22px}.done p{color:var(--mute);margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-.chip{display:flex;align-items:center;gap:6px;font-size:13px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--mute);text-decoration:none;transition:color .15s,border-color .15s,transform .15s}
-.chip:hover{color:var(--ink);border-color:rgba(255,130,0,.4);transform:translateY(-1px)}
-.chip b{width:6px;height:6px;border-radius:50%;background:var(--o)}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
-.band{padding:clamp(48px,8vw,110px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
-.lead{color:var(--mute);max-width:56ch;margin:0 0 36px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.g{position:relative;padding:22px;border-radius:20px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.g::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 50%);opacity:0;transition:opacity .3s}
-.g:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,130,0,.3),0 24px 50px -24px rgba(255,130,0,.45)}
-.g:hover::before{opacity:1}
-.g h3{margin:14px 0 6px;font-size:19px}.g p{margin:0;color:var(--mute);font-size:15px}
-.g .pic{height:120px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
-.g .pic svg{width:100%;height:100%}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:s}
-.how div{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--field)}
-.how strong{display:block;font-size:18px;margin-bottom:6px}
-.how span{color:var(--mute);font-size:15px}
-.how em{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;font-style:normal;font-weight:700;font-size:14px;margin-bottom:14px;background:rgba(255,130,0,.14);color:var(--o)}
-.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(135deg,rgba(255,130,0,.16),rgba(255,130,0,.03));box-shadow:0 0 0 1px rgba(255,130,0,.25)}
-.cta p{color:var(--mute);margin:0}
-.cta .go{max-width:300px;justify-self:end;text-decoration:none}
-@media(max-width:700px){.cta{grid-template-columns:1fr}.cta .go{justify-self:start}nav a.lk{display:none}}
 footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 .mb{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--field);font-size:14px;font-weight:600;transition:transform .15s,border-color .15s}
@@ -141,29 +86,44 @@ body.nav .side{transform:none;visibility:visible}body.nav .scrim{opacity:1;point
 .tl.cur svg{stroke:#1a0d00}.tl.cur kbd{color:#1a0d00;border-color:rgba(26,13,0,.3);background:rgba(255,255,255,.25)}
 .tl.hide{display:none}
 .sf{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.sf .ib{width:44px;height:44px}.sf a.pb{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .15s,transform .15s}.sf a.pb:hover{border-color:rgba(255,130,0,.4)}
+.sf .ib{width:44px;height:44px}.sf .pb{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--field);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .15s,transform .15s}.sf .pb:hover{border-color:rgba(255,130,0,.4)}
 .empty{text-align:center;color:var(--mute);display:none}
 @media(max-width:600px){.mb kbd{display:none}.side{border-radius:0}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:12px;font-size:14px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 12px 30px -10px rgba(0,0,0,.5);transition:opacity .25s,transform .35s cubic-bezier(.3,1.3,.5,1)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.rv{opacity:1}
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.key{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.key .pre{flex:none;width:58px;height:50px;display:grid;place-items:center;border-radius:12px;font-weight:700;font-size:15px;color:var(--o);background:rgba(255,130,0,.12);box-shadow:inset 0 0 0 1px rgba(255,130,0,.4)}
+.key i{color:var(--mute);font-style:normal}
+.key input{width:100%;height:50px;text-align:center;text-transform:uppercase;letter-spacing:.12em;font:600 16px "Spline Sans",sans-serif;color:var(--ink);border-radius:12px;border:1px solid var(--line);background:var(--field);outline:0;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.key input::placeholder{color:var(--mute);opacity:.6}
+.key input:focus{border-color:rgba(255,130,0,.6);box-shadow:0 0 0 4px rgba(255,130,0,.16);background:rgba(255,130,0,.05)}
+.key input.ok{border-color:rgba(255,130,0,.35)}
+.card.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.view{display:none}.hero.view.on{display:flex}.view.on:not(.hero){display:block}.view.on{animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.99);filter:blur(4px)}}
+.mb{display:none}body.in .mb{display:flex}
+.portal{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--field);font-size:14px;color:var(--mute);margin-bottom:28px}
+.bar b{color:var(--o);font-weight:600;margin-right:6px}.bar strong{color:var(--ink)}
+.hi{text-align:center;margin-bottom:28px}.hi h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 8px}.hi p{margin:0;color:var(--mute)}
+.launch .tl{min-height:72px}
+.open{display:grid;place-items:center;text-align:center;min-height:50vh;color:var(--mute)}
+.open h3{color:var(--ink);font-size:28px;margin:0 0 8px}
 </style>
 </head>
 <body>
 <div class="sky"></div><div class="rays"></div><canvas id="fx"></canvas><div class="flash" id="flash"></div>
 
 <svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="mark" viewBox="0 0 100 100"><path d="M22 8c6 20 20 30 28 30s22-10 28-30" fill="none" stroke="#ff8200" stroke-width="8" stroke-linecap="butt"/><path d="M12 94C6 70 18 44 50 38c32 6 44 32 38 56" fill="none" stroke="#ff8200" stroke-width="9"/></symbol>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M22 8c6 20 20 30 28 30s22-10 28-30" fill="none" stroke="#ff8200" stroke-width="8"/><path d="M12 94C6 70 18 44 50 38c32 6 44 32 38 56" fill="none" stroke="#ff8200" stroke-width="9"/></symbol>
 </defs></svg>
 
 <header>
   <div style="display:flex;align-items:center;gap:12px"><button class="mb" id="ob" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menu <kbd>M</kbd></button>
   <a class="brand" href="#top"><svg><use href="#mark"/></svg><span>DIVISION EIGHT</span></a></div>
   <nav>
-    <a class="lk" href="#products">Products</a><a class="lk" href="#how">How it works</a><a class="lk" href="#contact">Contact</a>
     <button class="ib" id="storm" aria-pressed="false" aria-label="Storm mode" title="Storm mode"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 9.6-2H18a3 3 0 0 1 0 6H8"/><path d="M11 20l-1 2M15 20l-1 2"/></svg></button>
     <button class="ib" id="snd" aria-pressed="false" aria-label="Ambient sound" title="Rain sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></button>
     <button class="ib" id="thm" aria-label="Switch theme" title="Light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -171,196 +131,123 @@ body.nav .side{transform:none;visibility:visible}body.nav .scrim{opacity:1;point
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero view on" id="gate">
   <div class="tile"><div><svg><use href="#mark"/></svg></div></div>
-  <h1>Impact windows, quoted without the wait.</h1>
-  <p class="sub">Tell us about your project in under a minute. A Division Eight specialist follows up with a real number for your home or building.</p>
-
-  <form class="card" id="est" novalidate>
-    <div class="steps"><i class="on"></i><i></i><i></i></div>
-
-    <div class="pane on" data-p="0">
-      <label class="l">Property type</label>
-      <div class="seg" id="seg">
-        <span class="pill"></span>
-        <input type="radio" name="kind" id="k0" value="Home" checked><label for="k0">Home</label>
-        <input type="radio" name="kind" id="k1" value="Condo"><label for="k1">Condo</label>
-        <input type="radio" name="kind" id="k2" value="Commercial"><label for="k2">Commercial</label>
-      </div>
-      <label class="l">Windows and doors</label>
-      <div class="row">
-        <div class="stepper"><button type="button" id="dn" aria-label="Fewer">−</button><output id="cnt">8</output><button type="button" id="up" aria-label="More">+</button></div>
-        <small>Count each opening you want replaced</small>
-      </div>
-      <label class="l" for="z0">Project ZIP code</label>
-      <div class="zip" id="zip">
-        <input id="z0" inputmode="numeric" maxlength="1" aria-label="ZIP digit 1" autocomplete="off">
-        <input id="z1" inputmode="numeric" maxlength="1" aria-label="ZIP digit 2" autocomplete="off">
-        <input id="z2" inputmode="numeric" maxlength="1" aria-label="ZIP digit 3" autocomplete="off">
-        <input id="z3" inputmode="numeric" maxlength="1" aria-label="ZIP digit 4" autocomplete="off">
-        <input id="z4" inputmode="numeric" maxlength="1" aria-label="ZIP digit 5" autocomplete="off">
-      </div>
-      <p class="hint">You can paste the whole ZIP into the first box.</p>
-      <button class="go" type="button" id="n1">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <h1>Welcome back.</h1>
+  <p class="sub">Enter the access key from your Division Eight email to open the office tools.</p>
+  <form class="card" id="kf" novalidate>
+    <label class="l" for="k1">Your key</label>
+    <div class="key" id="key"><span class="pre">D8</span><i>-</i>
+      <input id="k1" maxlength="4" placeholder="XXXX" aria-label="Key part 1" autocomplete="off" spellcheck="false"><i>-</i>
+      <input id="k2" maxlength="4" placeholder="XXXX" aria-label="Key part 2" autocomplete="off" spellcheck="false"><i>-</i>
+      <input id="k3" maxlength="4" placeholder="XXXX" aria-label="Key part 3" autocomplete="off" spellcheck="false">
     </div>
-
-    <div class="pane" data-p="1">
-      <label class="l" for="nm">Your name</label>
-      <input class="f" id="nm" autocomplete="name" placeholder="First and last name">
-      <label class="l" for="ph">Mobile number</label>
-      <input class="f" id="ph" type="tel" autocomplete="tel" placeholder="(305) 555-0142">
-      <label class="l" for="em">Email</label>
-      <input class="f" id="em" type="email" autocomplete="email" placeholder="you@example.com">
-      <button class="go" type="submit" id="n2" style="margin-top:6px">Send my request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="back" type="button" id="b1">Back</button>
-    </div>
-
-    <div class="pane done" data-p="2">
-      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3>Request received</h3>
-      <p id="sum"></p>
-      <button class="go" type="button" id="again">Start another</button>
-    </div>
+    <p class="hint">You can paste the whole key into the first box.</p>
+    <button class="go" type="submit" id="si">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
-
-  <div class="chips">
-    <a class="chip" href="#products"><b></b>Impact windows</a>
-    <a class="chip" href="#products"><b></b>Sliding glass doors</a>
-    <a class="chip" href="#products"><b></b>Entry doors</a>
-    <a class="chip" href="#products"><b></b>Storefronts</a>
-  </div>
-  <p class="note">Prototype: nothing you type here is sent anywhere.</p>
+  <p class="note">No key, or lost it? Ask the office manager to send a new one.<br>Prototype: any 12 letters or numbers sign you in, and nothing is sent anywhere.</p>
 </section>
 
-<section class="band" id="products">
-  <div class="wrap">
-    <h2 class="rv">Openings built for South Florida weather.</h2>
-    <p class="lead rv">Miami-Dade NOA-approved impact products for homeowners, builders and commercial teams across Miami, Doral and South Florida.</p>
-    <div class="grid" id="prods"></div>
+<section class="view" id="home">
+  <div class="portal">
+    <div class="bar"><span><b>Office open</b><strong id="since"></strong></span><span>closes 5:00 PM</span></div>
+    <div class="hi"><h2 id="hello">Welcome back</h2><p>Pick a tool, or press M for the full menu.</p></div>
+    <div class="cols launch" id="launch"></div>
   </div>
 </section>
 
-<section class="band" id="how">
-  <div class="wrap">
-    <h2 class="rv">From first click to install.</h2>
-    <p class="lead rv">The estimate card above is step one. Here is what happens after.</p>
-    <div class="how" id="steps"></div>
-  </div>
-</section>
-
-<section class="band" id="contact">
-  <div class="wrap cta rv">
-    <div><h2>Talk to the team today.</h2><p>Call (786) 542-6364, or visit the showroom at 3325 NW 79th Ave, Doral, FL 33122.</p></div>
-    <a class="go" href="#top">Start my estimate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
+<section class="view" id="tool">
+  <div class="portal"><div class="open"><div><h3 id="tt"></h3><p>This tool gets built in the next phase. The menu and sign-in are what this prototype shows.</p><button class="go" type="button" id="bh" style="max-width:220px;margin:18px auto 0">Back to home</button></div></div></div>
 </section>
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap" style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center">
   <a class="brand" href="#top"><svg><use href="#mark"/></svg><span>DIVISION EIGHT</span></a>
-  <span>Impact windows and doors · Residential and commercial · Miami, FL</span>
+  <span>Internal office tools · Staff only</span>
   <span>Logo mark here is a stand-in; the build uses the real logo files.</span>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="side" id="side" aria-label="Site menu" aria-hidden="true">
+<aside class="side" id="side" aria-label="Office menu" aria-hidden="true">
   <button class="ib x" id="cb" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="sh"><a class="brand" href="#top"><svg><use href="#mark"/></svg><span>DIVISION EIGHT</span></a><p>Press <kbd>M</kbd> any time, or type a page's number or name</p></div>
-  <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="Search products, services, pages…" autocomplete="off" aria-label="Search the menu"><kbd>/</kbd></label>
+  <div class="sh"><a class="brand" href="#top"><svg><use href="#mark"/></svg><span>DIVISION EIGHT</span></a><p>Press <kbd>M</kbd> any time, or type a tool's number or name</p></div>
+  <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="Search tools, jobs, documents…" autocomplete="off" aria-label="Search the menu"><kbd>/</kbd></label>
   <div class="cols" id="cols"></div>
-  <p class="empty" id="none">No page matches that.</p>
+  <p class="empty" id="none">No tool matches that.</p>
   <div class="sf">
     <button class="ib" data-act="storm" aria-label="Storm mode"><svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 9.6-2H18a3 3 0 0 1 0 6H8"/><path d="M11 20l-1 2M15 20l-1 2"/></svg></button>
     <button class="ib" data-act="snd" aria-label="Rain sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></button>
     <button class="ib" data-act="thm" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <a class="pb" href="#contact" data-go>Call (786) 542-6364</a>
-    <a class="pb" href="#top" data-go>Start an estimate</a>
+    <button class="pb" type="button" id="guide">Guide</button>
+    <button class="pb" type="button" id="so">Sign out</button>
   </div>
 </aside>
+
 <div class="toast" id="toast"></div>
 
 <script>
 {
-document.documentElement.classList.add('js');
 const $=i=>document.getElementById(i);
-const prods=[
- ['Impact windows','Single-hung, casement and fixed units with laminated glass.','win'],
- ['Sliding glass doors','Wide multi-panel sliders that hold up to hurricane pressure.','slide'],
- ['Entry and French doors','Impact-rated entries with the hardware to match.','door'],
- ['Storefronts','Commercial aluminum storefront systems and glazing.','store']];
-const art={
- win:'<rect x="70" y="14" width="60" height="92" rx="3" fill="none" stroke="#ff8200" stroke-width="3"/><line x1="70" y1="60" x2="130" y2="60" stroke="#ff8200" stroke-width="3"/><path d="M76 20h48v34H76z" fill="rgba(255,255,255,.08)"/><path d="M80 50l20-26" stroke="rgba(255,255,255,.25)" stroke-width="3"/>',
- slide:'<rect x="40" y="18" width="120" height="88" rx="3" fill="none" stroke="#ff8200" stroke-width="3"/><line x1="80" y1="18" x2="80" y2="106" stroke="#ff8200" stroke-width="3"/><line x1="120" y1="18" x2="120" y2="106" stroke="#ff8200" stroke-width="3"/><path d="M46 24h28v76H46z" fill="rgba(255,255,255,.07)"/><path d="M52 90l18-50" stroke="rgba(255,255,255,.22)" stroke-width="3"/>',
- door:'<rect x="78" y="12" width="44" height="96" rx="3" fill="none" stroke="#ff8200" stroke-width="3"/><path d="M86 20h28v50H86z" fill="rgba(255,255,255,.08)"/><circle cx="114" cy="80" r="3" fill="#ff8200"/>',
- store:'<rect x="30" y="16" width="140" height="92" rx="3" fill="none" stroke="#ff8200" stroke-width="3"/><path d="M30 34h140M77 34v74M123 34v74" stroke="#ff8200" stroke-width="3"/><path d="M36 40h35v62H36zM129 40h35v62h-35z" fill="rgba(255,255,255,.07)"/>'};
-$('prods').innerHTML=prods.map(p=>`<div class="g rv"><div class="pic"><svg viewBox="0 0 200 120">${art[p[2]]}</svg></div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
-const steps=[['Start online','Pick your property, count your openings and add a ZIP.'],['Specialist call','We confirm sizes, product line and timing, usually same day.'],['Site measure','The team measures on site and sends a written quote.'],['Permit and install','We handle permits, install and final inspection.']];
-$('steps').innerHTML=steps.map((s,i)=>`<div class="rv"><em>${i+1}</em><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('');
-
-/* cursor spotlight on glass */
-addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.g');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
-
-/* segmented control */
-const pill=document.querySelector('.seg .pill');
-const movePill=()=>{const i=[...document.querySelectorAll('[name=kind]')].findIndex(r=>r.checked);pill.style.transform=`translateX(calc(${i*100}% + ${i*6}px))`};
-document.querySelectorAll('[name=kind]').forEach(r=>r.addEventListener('change',movePill));movePill();
-
-/* stepper */
-let n=8;const setN=v=>{n=Math.max(1,Math.min(60,v));$('cnt').textContent=n};
-$('up').onclick=()=>setN(n+1);$('dn').onclick=()=>setN(n-1);
-
-/* ZIP boxes: auto-advance, backspace, paste */
-const zs=[...document.querySelectorAll('#zip input')];
-zs.forEach((z,i)=>{
- z.addEventListener('input',()=>{z.value=z.value.replace(/\D/g,'').slice(-1);z.classList.toggle('ok',!!z.value);if(z.value&&zs[i+1])zs[i+1].focus()});
- z.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!z.value&&zs[i-1]){zs[i-1].focus();zs[i-1].value='';zs[i-1].classList.remove('ok')}if(e.key==='ArrowLeft'&&zs[i-1])zs[i-1].focus();if(e.key==='ArrowRight'&&zs[i+1])zs[i+1].focus()});
- z.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,5);if(!d)return;e.preventDefault();d.split('').forEach((c,j)=>{if(zs[j]){zs[j].value=c;zs[j].classList.add('ok')}});zs[Math.min(d.length,4)].focus()});
-});
-
-/* steps */
-const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps i')];
-const show=k=>{panes.forEach((p,i)=>p.classList.toggle('on',i===k));bars.forEach((b,i)=>b.classList.toggle('on',i<=k))};
+const root=document.documentElement;
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
-const busy=(b,f)=>{b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy');f()},700)};
-$('n1').onclick=()=>{const zip=zs.map(z=>z.value).join('');if(zip.length<5){toast('Add your 5-digit ZIP code');zs.find(z=>!z.value).focus();return}busy($('n1'),()=>{show(1);$('nm').focus()})};
-$('b1').onclick=()=>show(0);
-$('est').addEventListener('submit',e=>{e.preventDefault();if(!$('nm').value.trim()||!$('ph').value.trim()){toast('Add your name and number');return}
- busy($('n2'),()=>{const k=document.querySelector('[name=kind]:checked').value;$('sum').textContent=`${n} openings, ${k.toLowerCase()}, ZIP ${zs.map(z=>z.value).join('')}. In the real site this goes to your leads inbox and a specialist calls back.`;show(2)})});
-$('again').onclick=()=>{$('est').reset();zs.forEach(z=>z.classList.remove('ok'));setN(8);movePill();show(0)};
+addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 
-/* scroll reveal */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* views */
+const show=id=>document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
 
-/* sidebar menu */
-const I={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',win:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 12h14M12 3v18"/>',slide:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M8 12h2M14 12h2"/>',door:'<path d="M6 21V3h12v18M4 21h16"/><circle cx="14.5" cy="12" r="1"/>',store:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',steps:'<path d="M4 18h5v-5h5V8h6"/>',map:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'};
-const menu=[['Start',[['Home','home','#top'],['Get an estimate','calc','#top'],['Project gallery','img','#products']]],
- ['Products',[['Impact windows','win','#products'],['Sliding glass doors','slide','#products'],['Entry doors','door','#products'],['Storefronts','store','#products']]],
- ['Services',[['How it works','steps','#how'],['Service area','map','#contact'],['Permits and NOA','shield','#how']]],
- ['Company',[['Book a site visit','cal','#contact'],['About us','info','#contact'],['Contact','phone','#contact']]]];
-let k=0;$('cols').innerHTML=menu.map(([h,items])=>`<div><h4>${h}</h4><ul>${items.map(([t,ic,href])=>`<li><a class="tl${k===0?' cur':''}" href="${href}" data-k="${++k}"><svg viewBox="0 0 24 24">${I[ic]}</svg><span>${t}</span><kbd>${k}</kbd></a></li>`).join('')}</ul></div>`).join('');
-const tiles=[...document.querySelectorAll('.tl')];
-const side=$('side');
-const openNav=o=>{document.body.classList.toggle('nav',o);side.setAttribute('aria-hidden',!o);$('ob').setAttribute('aria-expanded',o);if(o){$('sq').value='';filt();setTimeout(()=>$('sq').focus({preventScroll:true}),200)}else $('ob').focus({preventScroll:true})};
-$('ob').onclick=()=>openNav(true);$('cb').onclick=()=>openNav(false);$('scrim').onclick=()=>openNav(false);
-const go=a=>{tiles.forEach(t=>t.classList.toggle('cur',t===a));openNav(false)};
-side.addEventListener('click',e=>{const a=e.target.closest('.tl,[data-go]');if(a)go(a.classList.contains('tl')?a:null);const b=e.target.closest('[data-act]');if(b)$(b.dataset.act).click()});
-const filt=()=>{const q=$('sq').value.trim().toLowerCase();let n=0;tiles.forEach(t=>{const m=!q||t.textContent.toLowerCase().includes(q)||t.dataset.k===q;t.classList.toggle('hide',!m);n+=m});$('none').style.display=n?'none':'block'};
+/* key boxes: auto-advance, backspace, paste whole key */
+const ks=[$('k1'),$('k2'),$('k3')];
+const clean=v=>v.toUpperCase().replace(/^D8/,'').replace(/[^A-Z0-9]/g,'');
+ks.forEach((k,i)=>{
+ k.addEventListener('input',()=>{const v=clean(k.value);if(v.length>4&&i===0){fill(v);return}k.value=v.slice(0,4);k.classList.toggle('ok',k.value.length===4);if(k.value.length===4&&ks[i+1])ks[i+1].focus()});
+ k.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!k.value&&ks[i-1]){e.preventDefault();ks[i-1].focus()}});
+ k.addEventListener('paste',e=>{const v=clean(e.clipboardData.getData('text')||'');if(v.length>4){e.preventDefault();fill(v)}});
+});
+const fill=v=>{ks.forEach((k,j)=>{k.value=v.slice(j*4,j*4+4);k.classList.toggle('ok',k.value.length===4)});(ks.find(k=>k.value.length<4)||$('si')).focus()};
+$('kf').addEventListener('submit',e=>{e.preventDefault();const full=ks.every(k=>k.value.length===4);
+ if(!full){const c=$('kf');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');toast('That key looks incomplete');(ks.find(k=>k.value.length<4)).focus();return}
+ const b=$('si');b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy');enter()},800)});
+
+/* tools */
+const I={grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',sign:'<path d="M4 18c3-6 5-9 7-9s0 6 2 6 3-4 5-4"/><path d="M4 21h16"/>',log:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const menu=[['Home',[['Dashboard','grid'],['Office news','bell']]],
+ ['Field',[['Sign-offs','sign'],['Daily logs','log'],['Job photos','cam'],['Punch lists','list']]],
+ ['Sales',[['Leads','user'],['Estimate calculator','calc'],['Site visits','cal']]],
+ ['Office',[['Job chats','chat'],['Documents','file'],['ADP sign-off sheets','pay']]],
+ ['You',[['Account','gear']]]];
+let n=0;const tileHTML=([t,ic])=>`<li><a class="tl" href="#top" data-k="${++n}" data-t="${t}"><svg viewBox="0 0 24 24">${I[ic]}</svg><span>${t}</span><kbd>${n}</kbd></a></li>`;
+$('cols').innerHTML=menu.map(([h,items])=>`<div><h4>${h}</h4><ul>${items.map(tileHTML).join('')}</ul></div>`).join('');
+n=0;$('launch').innerHTML=menu.map(([h,items])=>`<div><h4>${h}</h4><ul>${items.map(tileHTML).join('')}</ul></div>`).join('');
+const tiles=[...$('cols').querySelectorAll('.tl')];
+const mark=k=>document.querySelectorAll('.tl').forEach(t=>t.classList.toggle('cur',t.dataset.k===k));
+const openTool=t=>{nav(false);if(t==='Dashboard'){show('home');mark('1')}else{$('tt').textContent=t;show('tool');mark(tiles.find(x=>x.dataset.t===t).dataset.k)}scrollTo({top:0})};
+document.addEventListener('click',e=>{const a=e.target.closest('.tl');if(a){e.preventDefault();openTool(a.dataset.t)}});
+$('bh').onclick=()=>openTool('Dashboard');
+
+/* sidebar */
+const side=$('side');let signed=false;
+const nav=o=>{if(o&&!signed)return;document.body.classList.toggle('nav',o);side.setAttribute('aria-hidden',!o);$('ob').setAttribute('aria-expanded',o);if(o){$('sq').value='';filt();setTimeout(()=>$('sq').focus({preventScroll:true}),200)}};
+$('ob').onclick=()=>nav(true);$('cb').onclick=()=>nav(false);$('scrim').onclick=()=>nav(false);
+side.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)$(b.dataset.act).click()});
+const filt=()=>{const q=$('sq').value.trim().toLowerCase();let c=0;tiles.forEach(t=>{const m=!q||t.dataset.t.toLowerCase().includes(q)||t.dataset.k===q;t.classList.toggle('hide',!m);c+=m});$('none').style.display=c?'none':'block'};
 $('sq').addEventListener('input',filt);
-$('sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=tiles.find(t=>!t.classList.contains('hide'));if(v){location.hash=v.getAttribute('href');go(v)}}});
+$('sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=tiles.find(t=>!t.classList.contains('hide'));if(v)openTool(v.dataset.t)}});
 addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);const on=document.body.classList.contains('nav');
- if(e.key==='Escape'&&on){openNav(false);return}
- if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
- if(e.key==='m'||e.key==='M'){e.preventDefault();openNav(!on)}
- else if(e.key==='/'){e.preventDefault();if(!on)openNav(true);else $('sq').focus()}
- else if(on&&/^[0-9]$/.test(e.key)){const t=tiles.find(x=>x.dataset.k===e.key);if(t){t.click();location.hash=t.getAttribute('href')}}});
+ if(e.key==='Escape'&&on){nav(false);return}
+ if(typing||e.metaKey||e.ctrlKey||e.altKey||!signed)return;
+ if(e.key==='m'||e.key==='M'){e.preventDefault();nav(!on)}
+ else if(e.key==='/'){e.preventDefault();nav(true)}
+ else if(on&&/^[0-9]$/.test(e.key)){const t=tiles.find(x=>x.dataset.k===e.key);if(t)openTool(t.dataset.t)}});
+$('guide').onclick=()=>toast('Press M for the menu, / to search, numbers to jump');
+
+/* sign in / out */
+const since=()=>{const d=new Date(),o=new Date(d);o.setHours(8,0,0,0);const m=Math.max(0,Math.round((d-o)/60000));$('since').textContent=d.getHours()>=8&&d.getHours()<17?`${Math.floor(m/60)}h ${m%60}m into the day`:'outside office hours'};
+const enter=()=>{signed=true;document.body.classList.add('in');since();show('home');mark('1');toast('Signed in')};
+$('so').onclick=()=>{signed=false;nav(false);document.body.classList.remove('in');ks.forEach(k=>{k.value='';k.classList.remove('ok')});show('gate');toast('Signed out')};
 
 /* theme */
-const root=document.documentElement;
-const t0=root.dataset.theme==='light'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: light)').matches);
-if(t0)root.classList.add('light');
+if(root.dataset.theme==='light'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: light)').matches))root.classList.add('light');
 $('thm').onclick=()=>root.classList.toggle('light');
-
 /* particles: drifting dust, storm rain + lightning */
 const cv=$('fx'),cx=cv.getContext('2d');let W,H,storm=false;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const size=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
@@ -383,6 +270,5 @@ $('snd').onclick=async e=>{try{if(!snd.ac){const ac=new AudioContext(),b=ac.crea
   await snd.ac.resume();snd.on=!snd.on;e.currentTarget.setAttribute('aria-pressed',snd.on);snd.level();toast(snd.on?'Rain sound on':'Sound off')}catch(err){toast('Sound is not available here')}};
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
