@@ -1,27 +1,30 @@
-# Division 8
+# Division Eight office portal
 
-The web app for Division 8, a Florida doors, windows and glazing subcontractor.
-It is an office app for jobs, companies, contacts and leads, and phones can install it as an app.
-See [CLAUDE.md](CLAUDE.md) for the architecture and the roadmap.
+The private staff portal for Division Eight Windows & Doors. Staff sign in with an access key
+(`D8-XXXX-XXXX-XXXX`) that the office emails them. See [CLAUDE.md](CLAUDE.md) for how it works and
+[docs/design/](docs/design/) for the design brief and prototype.
 
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in your Supabase URL and publishable key.
-3. In the Supabase SQL Editor, run `supabase/migrations/20261217000000_init.sql`
-   (or `supabase db push` with the Supabase CLI).
-4. In Supabase → Authentication → Users, add a user with a password, then add them to the staff list:
-
-   ```sql
-   insert into public.staff (user_id, email)
-   select id, email from auth.users where email = 'you@example.com';
+2. Copy `.env.example` to `.env.local` and fill in:
+   - `SUPABASE_URL` and `SUPABASE_SECRET_KEY`, from Supabase → Project Settings → Data API / API Keys
+   - `SESSION_SECRET` and `ACCESS_KEY_PEPPER`, two different random values. Generate each with:
+     ```bash
+     node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+     ```
+3. In the Supabase SQL Editor, run both files in `supabase/migrations/` in order (or use
+   `supabase db push`).
+4. Create your own key, then sign in at http://localhost:3000 with it:
+   ```bash
+   node --env-file=.env.local scripts/create-key.mjs "Your Name" you@example.com --admin
    ```
+5. `npm run dev`
 
-5. In Authentication → Sign In / Providers, turn off **Allow new users to sign up**.
-6. `npm run dev`, then open http://localhost:3000/login.
+To revoke a key, set `revoked_at` on its row in `access_keys`. It stops working immediately.
 
 ## Install on a phone
 
-The app needs to be served over HTTPS for this (any deploy, such as Vercel).
+This needs the app deployed on HTTPS.
 - **iPhone (Safari):** Share → Add to Home Screen.
 - **Android (Chrome):** ⋮ menu → Install app.
