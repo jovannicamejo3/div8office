@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Brand from div8windowsanddoors.com: orange #FF8200, peach #FFF3E6,
+   text #474747, Spline Sans, square buttons with an orange glow. */
+@theme inline {
+  --font-sans: var(--font-spline-sans);
+  --color-brand: #ff8200;
+  --color-brand-dark: #e67500;
+  --color-brand-soft: #fff3e6;
+  --color-ink: #474747;
+  --color-line: #e0e0e0;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  /* 16px text stops iOS Safari zooming into fields on focus */
+  .input {
+    @apply block w-full rounded-2xl border border-line bg-white px-4 py-3 text-base text-black placeholder:text-neutral-400 focus:border-brand focus:shadow-[0_0_0_4px_rgba(255,130,0,0.16)] focus:outline-none;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-brand px-5 py-3 text-sm font-semibold text-black shadow-[0_18px_42px_-22px_rgba(255,130,0,0.65)] transition-colors hover:bg-brand-dark disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center border border-black px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-brand-soft;
+  }
+}
