@@ -11,7 +11,7 @@ export function TopBar({ menu, homeHref = "/" }: { menu?: ReactNode; homeHref?: 
         <div className="flex min-w-0 items-center gap-3">
           {menu}
           <Link href={homeHref} aria-label="Division Eight home" className="flex items-center">
-            <ThemedLogo darkClass="h-8" lightClass="h-6 sm:h-7" priority />
+            <ThemedLogo darkClass="h-8 text-[32px]" lightClass="h-6 sm:h-7" priority />
           </Link>
         </div>
         <div className={`flex items-center gap-1.5 ${menu ? "[&>button:not(:last-child)]:max-sm:hidden" : ""}`}>

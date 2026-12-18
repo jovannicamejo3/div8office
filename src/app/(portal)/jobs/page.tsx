@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Jobs" };
 export default function JobsPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-[clamp(30px,8vw,44px)] leading-tight font-bold text-ink">Jobs</h1>
+      <h1 className="font-display text-[clamp(28px,7vw,40px)] leading-tight text-ink">Jobs</h1>
       <Suspense fallback={<JobsSkeleton />}>
         <JobsSection />
       </Suspense>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { Button } from "@/components/button";
 import { JOB_STATUSES, JOB_STATUS_LABELS } from "@/lib/types";
 import { addJob, type AddJobState } from "./actions";
 
@@ -17,9 +18,7 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="glow-btn">
-        + Add job
-      </button>
+      <Button onClick={() => setOpen(true)}>+ Add job</Button>
     );
   }
 
@@ -66,12 +65,12 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
         </p>
       )}
       <div className="flex gap-3">
-        <button type="submit" disabled={pending} className="glow-btn">
+        <Button type="submit" busy={pending}>
           {pending ? "Saving…" : "Save job"}
-        </button>
-        <button type="button" onClick={() => setOpen(false)} className="pill-btn !h-[50px]">
+        </Button>
+        <Button variant="secondary" onClick={() => setOpen(false)}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );

@@ -118,7 +118,7 @@ export function KeyInput({
     <div role="group" aria-labelledby={labelledBy} aria-describedby={hintId} className="flex items-center gap-1.5">
       <span
         aria-hidden="true"
-        className="grid h-[52px] w-[50px] flex-none place-items-center rounded-xl bg-brand/15 text-[15px] font-bold text-brand shadow-[inset_0_0_0_1px_rgba(255,130,0,.55)] light:text-[#a34f00] sm:w-[58px]"
+        className="grid h-[52px] w-[50px] flex-none place-items-center rounded-2xl bg-brand/15 text-[15px] font-bold text-brand shadow-[inset_0_0_0_1px_rgba(255,130,0,.55)] light:text-[#a34f00] sm:w-[58px]"
       >
         D8
       </span>
@@ -145,7 +145,7 @@ export function KeyInput({
             placeholder="XXXX"
             aria-label={`Key part ${i + 1} of 3`}
             aria-invalid={invalid || undefined}
-            className={`h-[52px] w-full min-w-0 rounded-xl border bg-field text-center text-base font-semibold tracking-[0.12em] text-ink uppercase transition-[border-color,box-shadow,background-color] duration-150 outline-none placeholder:font-medium placeholder:tracking-[0.12em] placeholder:text-mute focus:border-brand focus:bg-brand/[0.06] focus:shadow-[0_0_0_4px_rgba(255,130,0,.16)] ${
+            className={`h-[52px] w-full min-w-0 rounded-2xl border bg-field text-center text-base font-semibold tracking-[0.12em] text-ink uppercase transition-[border-color,box-shadow,background-color] duration-150 outline-none placeholder:font-medium placeholder:tracking-[0.12em] placeholder:text-mute focus:border-brand focus:bg-brand/[0.06] focus:shadow-[0_0_0_4px_rgba(255,130,0,.16)] ${
               invalid ? "border-red-400 light:border-red-600" : part.length === 4 ? "border-brand/60" : "border-field-line"
             }`}
           />

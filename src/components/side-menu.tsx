@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { createPortal } from "react-dom";
 import { TOOLS, matchesTool } from "@/lib/tools";
 import { AmbienceButtons, useAmbience } from "./ambience";
+import { Button } from "./button";
 import { UiIcon } from "./icons";
 import { ThemedLogo } from "./logo";
 import { ToolTiles } from "./tool-tiles";
@@ -151,7 +152,7 @@ export function SideMenu({ signOutAction }: { signOutAction: () => Promise<void>
                   </button>
 
                   <div className="mb-6 flex flex-col items-center text-center">
-                    <ThemedLogo darkClass="h-14" lightClass="h-9" />
+                    <ThemedLogo darkClass="h-12 text-[48px]" lightClass="h-9" />
                     <p className="mt-3 text-[15px] text-mute">
                       Press <kbd>M</kbd> any time, or type a tool&apos;s number or name
                     </p>
@@ -188,17 +189,13 @@ export function SideMenu({ signOutAction }: { signOutAction: () => Promise<void>
 
                   <div className="mt-7 flex flex-wrap justify-center gap-2.5 border-t border-line pt-6">
                     <AmbienceButtons size="lg" />
-                    <button
-                      type="button"
-                      className="pill-btn"
-                      onClick={() => toast("Press M for the menu, / to search, numbers to jump")}
-                    >
+                    <Button variant="secondary" onClick={() => toast("Press M for the menu, / to search, numbers to jump")}>
                       Guide
-                    </button>
+                    </Button>
                     <form action={signOutAction}>
-                      <button type="submit" className="pill-btn">
+                      <Button type="submit" variant="secondary">
                         Sign out
-                      </button>
+                      </Button>
                     </form>
                   </div>
                 </motion.aside>
