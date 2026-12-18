@@ -21,6 +21,9 @@ The private staff portal for Division Eight Windows & Doors. Staff sign in with 
    ```
 5. `npm run dev`
 
+No terminal? Create keys in the Supabase SQL Editor with `supabase/snippets/create-access-key.sql`
+(the pepper in it must match `ACCESS_KEY_PEPPER` in Vercel exactly).
+
 To revoke a key, set `revoked_at` on its row in `access_keys`. It stops working immediately.
 
 ## Install on a phone
