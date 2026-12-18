@@ -141,9 +141,9 @@ docs/design/                  design brief + prototype
 
 ## Data model (`supabase/migrations/`)
 
-- `20261217000000_init.sql`: `companies`, `contacts`, `jobs`, `leads` (plus a `staff` table and
+- `20261218011514_init.sql`: `companies`, `contacts`, `jobs`, `leads` (plus a `staff` table and
   `is_staff()` from the earlier Supabase Auth design, now unused). RLS is on.
-- `20261218000000_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
+- `20261218011531_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
   on with no policies, so only the server's secret key can read them.
 - Schema changes go in a new migration file. Never edit an applied migration.
 
