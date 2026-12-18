@@ -17,7 +17,7 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="btn-primary">
+      <button type="button" onClick={() => setOpen(true)} className="glow-btn">
         + Add job
       </button>
     );
@@ -25,13 +25,13 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
 
   return (
     <form action={action} className="card space-y-4 p-4 sm:p-5">
-      <h2 className="text-base font-semibold text-black">New job</h2>
+      <h2 className="text-base font-semibold text-ink">New job</h2>
       <label className="block">
-        <span className="text-sm font-medium text-black">Job name *</span>
+        <span className="text-sm font-medium text-ink">Job name *</span>
         <input name="name" required autoFocus className="input mt-1" placeholder="Brickell Tower – Phase 2" />
       </label>
       <label className="block">
-        <span className="text-sm font-medium text-black">Address</span>
+        <span className="text-sm font-medium text-ink">Address</span>
         <input
           name="address"
           autoComplete="street-address"
@@ -41,7 +41,7 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-medium text-black">General contractor</span>
+          <span className="text-sm font-medium text-ink">General contractor</span>
           <input name="gc" list="gc-names" autoComplete="off" className="input mt-1" placeholder="Pick or type a new GC" />
           <datalist id="gc-names">
             {gcNames.map((n) => (
@@ -50,7 +50,7 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
           </datalist>
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-black">Status</span>
+          <span className="text-sm font-medium text-ink">Status</span>
           <select name="status" defaultValue="bidding" className="input mt-1">
             {JOB_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -61,15 +61,15 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
         </label>
       </div>
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-red-400 light:text-red-700">
           {state.error}
         </p>
       )}
       <div className="flex gap-3">
-        <button type="submit" disabled={pending} className="btn-primary">
+        <button type="submit" disabled={pending} className="glow-btn">
           {pending ? "Saving…" : "Save job"}
         </button>
-        <button type="button" onClick={() => setOpen(false)} className="btn-secondary">
+        <button type="button" onClick={() => setOpen(false)} className="pill-btn !h-[50px]">
           Cancel
         </button>
       </div>

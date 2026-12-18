@@ -1,18 +1,19 @@
 import Image from "next/image";
 
-// Official Division Eight logos, from div8windowsanddoors.com (public/brand/).
-// "orange" is for light backgrounds, "white" for dark ones.
+// Official Division Eight logo files from div8windowsanddoors.com (public/brand/).
 const LOGOS = {
-  orange: { src: "/brand/logo-horizontal-orange.png", width: 2364, height: 410 },
+  // White wordmark with orange mark: for the dark theme.
   white: { src: "/brand/logo-white-accent.png", width: 2182, height: 592 },
+  // Orange horizontal wordmark: for the light theme.
+  orange: { src: "/brand/logo-horizontal-orange.png", width: 2364, height: 410 },
 } as const;
 
 export function Logo({
-  variant = "orange",
+  variant,
   className,
   priority,
 }: {
-  variant?: keyof typeof LOGOS;
+  variant: keyof typeof LOGOS;
   className?: string;
   priority?: boolean;
 }) {
@@ -29,9 +30,17 @@ export function Logo({
   );
 }
 
-// Square brand mark (the site's favicon icon).
-export function LogoMark({ className }: { className?: string }) {
+/** Picks the right logo for the current theme with CSS only, so there is no flash. */
+export function ThemedLogo({ darkClass, lightClass, priority }: { darkClass: string; lightClass: string; priority?: boolean }) {
   return (
-    <Image src="/brand/icon.png" width={814} height={688} alt="" aria-hidden className={className} />
+    <>
+      <Logo variant="white" className={`${darkClass} light:hidden`} priority={priority} />
+      <Logo variant="orange" className={`hidden light:block ${lightClass}`} priority={priority} />
+    </>
   );
+}
+
+/** The square brand mark (site favicon). */
+export function LogoMark({ className }: { className?: string }) {
+  return <Image src="/brand/icon.png" width={814} height={688} alt="" aria-hidden className={className} />;
 }

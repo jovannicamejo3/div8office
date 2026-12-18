@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireUser } from "@/lib/auth";
+import { requireSession } from "@/lib/auth/session";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { JOB_STATUSES, type JobStatus } from "@/lib/types";
 
 export type AddJobState = { error?: string; ok?: boolean };
@@ -10,7 +11,8 @@ export async function addJob(
   _prev: AddJobState,
   formData: FormData,
 ): Promise<AddJobState> {
-  const { supabase } = await requireUser();
+  await requireSession();
+  const supabase = supabaseAdmin();
 
   const name = String(formData.get("name") ?? "").trim();
   const address = String(formData.get("address") ?? "").trim() || null;
