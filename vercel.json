@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "signoff-reminders": {
+      "schedule": "0 9 * * 1-5",
+      "timezone": "America/New_York",
+      "path": "/api/cron/signoff-reminders",
+      "requestMethod": "GET"
+    }
+  }
+}

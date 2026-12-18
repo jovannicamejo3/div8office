@@ -28,7 +28,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     heading: "Field",
     tools: [
-      { slug: "sign-offs", label: "Sign-offs", icon: "sign" },
+      { slug: "sign-offs", label: "Sign-offs", icon: "sign", ready: true },
       { slug: "daily-logs", label: "Daily logs", icon: "log" },
       { slug: "job-photos", label: "Job photos", icon: "cam" },
       { slug: "punch-lists", label: "Punch lists", icon: "list" },
