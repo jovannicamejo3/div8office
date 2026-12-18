@@ -49,11 +49,11 @@ function jpegSize(buf: Buffer): { width: number; height: number } | null {
 }
 
 // 1. GC company
-let gc = must(await db.from("companies").select("id").ilike("name", JOB.gc).maybeSingle(), "find GC");
+let gc: { id: string } | null = must(await db.from("companies").select("id").ilike("name", JOB.gc).maybeSingle(), "find GC");
 if (!gc) gc = must(await db.from("companies").insert({ name: JOB.gc, type: "gc" }).select("id").single(), "create GC");
 
 // 2. Job
-let job = must(await db.from("jobs").select("id").eq("name", JOB.name).maybeSingle(), "find job");
+let job: { id: string } | null = must(await db.from("jobs").select("id").eq("name", JOB.name).maybeSingle(), "find job");
 const jobFields = { address: JOB.address, proposal: JOB.proposal, gc_company_id: gc!.id, status: "in_progress" };
 if (job) must(await db.from("jobs").update(jobFields).eq("id", job.id).select("id"), "update job");
 else job = must(await db.from("jobs").insert({ name: JOB.name, ...jobFields }).select("id").single(), "create job");
@@ -78,9 +78,9 @@ for (const [file, label, roomList] of planRows) {
   const up = await db.storage.from("plan-sheets").upload(objectPath, bytes, { contentType: "image/jpeg", upsert: true });
   if (up.error) throw new Error(`upload ${file}: ${up.error.message}`);
   const size = jpegSize(bytes);
-  const existing = must(await db.from("plan_sheets").select("id").eq("job_id", jobId).eq("label", label).maybeSingle(), "find plan");
+  const existing: { id: string } | null = must(await db.from("plan_sheets").select("id").eq("job_id", jobId).eq("label", label).maybeSingle(), "find plan");
   const fields = { job_id: jobId, label, image_path: objectPath, width: size?.width ?? null, height: size?.height ?? null, sort: sort++ };
-  const sheet = existing
+  const sheet: { id: string } = existing
     ? must(await db.from("plan_sheets").update(fields).eq("id", existing.id).select("id").single(), "update plan")
     : must(await db.from("plan_sheets").insert(fields).select("id").single(), "create plan");
   const links = roomList
