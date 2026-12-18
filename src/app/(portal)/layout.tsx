@@ -13,7 +13,11 @@ export default function PortalLayout({ children }: LayoutProps<"/">) {
   return (
     <div id={APP_ROOT_ID} className="relative z-10 flex flex-1 flex-col">
       <TopBar
-        menu={<SideMenu signOutAction={signOut} />}
+        menu={
+          <Suspense fallback={<span aria-hidden="true" className="block size-10" />}>
+            <MenuSlot />
+          </Suspense>
+        }
         right={
           <Suspense fallback={<span aria-hidden="true" className="block size-9 rounded-full bg-[color-mix(in_srgb,var(--ink)_12%,transparent)]" />}>
             <ProfileSlot />
@@ -26,7 +30,14 @@ export default function PortalLayout({ children }: LayoutProps<"/">) {
   );
 }
 
+async function MenuSlot() {
+  const { name, isAdmin } = await requireSession();
+  return <SideMenu user={{ name, role: roleLabel(isAdmin) }} signOutAction={signOut} />;
+}
+
+const roleLabel = (isAdmin: boolean) => (isAdmin ? "Admin" : "Office staff");
+
 async function ProfileSlot() {
   const { name, isAdmin } = await requireSession();
-  return <ProfileMenu name={name} role={isAdmin ? "Admin" : "Office staff"} signOutAction={signOut} />;
+  return <ProfileMenu name={name} role={roleLabel(isAdmin)} signOutAction={signOut} />;
 }

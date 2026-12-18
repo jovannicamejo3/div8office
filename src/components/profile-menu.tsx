@@ -76,7 +76,7 @@ export function ProfileMenu({ name, role, signOutAction }: { name: string; role:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="card absolute right-0 z-40 mt-2 w-60 origin-top-right p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)]"
+            className="absolute right-0 z-40 mt-2 w-60 origin-top-right rounded-2xl border border-line bg-panel p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)]"
           >
             <div className="mb-1 flex items-center gap-3 border-b border-line px-3 pt-1 pb-3">
               <Avatar name={name} size={32} />
