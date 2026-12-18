@@ -54,7 +54,7 @@ export function SheetPaper({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} alt="Division Eight Windows & Doors" className="sp-logo" />
         <div className="sp-titleblock">
-          <h1 className="sp-title">{m.templateName}</h1>
+          <p className="sp-title">{m.templateName}</p>
           <p className="sp-num">
             Sheet {m.number} · Template v{m.templateVersion}
             {m.locked ? " · Locked" : ""}

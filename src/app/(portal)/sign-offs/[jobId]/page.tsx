@@ -11,7 +11,7 @@ import { UnsignedList } from "@/components/signoffs/unsigned-list";
 import { requireSession } from "@/lib/auth/session";
 import { todayISO } from "@/lib/dates";
 import { getCurrentTemplates, getJobSetup, getTerms, listShares, listSheets, loadSheet, toDraft } from "@/lib/signoffs/data";
-import { sheetNumber } from "@/lib/signoffs/model";
+import { sectionLabel, sheetNumber } from "@/lib/signoffs/model";
 import { areaLabel } from "@/lib/signoffs/view";
 
 export const metadata: Metadata = { title: "Sign-offs" };
@@ -120,10 +120,10 @@ async function SheetTab({ jobId, sheetId, step }: { jobId: string; sheetId?: str
               <form key={t.id} action={createSheet.bind(null, jobId, t.id)} className="card flex flex-col gap-3 p-4">
                 <div className="flex-1">
                   <p className="font-semibold text-ink">{t.name}</p>
-                  <p className="text-sm text-mute">{t.definition.sections.length ? t.definition.sections.length + " sections" : "Header, terms and signatures only"} · v{t.version}</p>
+                  <p className="text-sm text-mute">{t.definition.sections.map(sectionLabel).join(" · ") || "Header, terms and signatures only"} </p>
                 </div>
-                <Button type="submit" size="sm" variant="secondary">
-                  New {t.name.toLowerCase()} sheet
+                <Button type="submit" size="sm" variant="secondary" aria-label={`Start a ${t.name} sheet`}>
+                  Start this sheet
                 </Button>
               </form>
             ))}
