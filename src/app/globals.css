@@ -14,7 +14,7 @@
   --panel: #12141b;             /* solid surface for tool screens and forms */
   --line: rgba(242, 243, 248, 0.09);
   --field: #171a23;             /* solid, so field text never sits on glass */
-  --field-line: rgba(242, 243, 248, 0.34); /* 3:1+ boundary for form fields */
+  --field-line: rgba(224, 224, 224, 0.32); /* #E0E0E0 at low opacity; still a 3:1 field boundary */
   --glow: rgba(255, 130, 0, 0.18);
   --scrim: rgba(5, 6, 10, 0.55);
 }
@@ -35,6 +35,7 @@
 
 @theme inline {
   --font-sans: var(--font-spline-sans), system-ui, sans-serif;
+  --font-display: var(--font-cremona), "Marcellus", Georgia, serif;
   --color-brand: #ff8200;
   --color-brand-hi: #ffa53d;
   --color-brand-lo: #e06e00;
@@ -49,19 +50,28 @@
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
+/* The page ends at the footer: no rubber-band overscroll into empty sky
+   (iPhone/iPad Safari, Mac trackpads), and only the body sets the height. */
 html {
   background: var(--bg);
+  overscroll-behavior-y: none;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
+  overscroll-behavior-y: none;
   transition: background-color 0.4s, color 0.3s;
 }
 
-h1, h2, h3 {
-  letter-spacing: -0.035em;
+/* Display headings: Cremona caps, thin, wide and high-contrast, as on
+   div8windowsanddoors.com. Body, labels and buttons stay Spline Sans. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 /* In the base layer so component rules (like the current tile's badge) can override it. */
@@ -79,7 +89,7 @@ h1, h2, h3 {
   /* GlassCard: decoration only. Its fill is near-opaque so text on it keeps contrast. */
   .glass {
     position: relative;
-    border-radius: 22px;
+    border-radius: 16px;
     background: var(--card);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
@@ -102,87 +112,101 @@ h1, h2, h3 {
     opacity: 1;
   }
 
-  /* GlowButton: glossy 3-stop gradient, lifts on hover, presses on click */
-  .glow-btn {
+  /* Division Eight buttons (match div8windowsanddoors.com): square corners,
+     0.15s transitions. Use the <Button> / <ButtonLink> components. */
+  .btn {
     position: relative;
     overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 50px;
+    min-height: 48px;
     padding: 0 22px;
-    border: 0;
-    border-radius: 14px;
+    border-radius: 0;
+    font-family: var(--font-spline-sans), system-ui, sans-serif;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--color-on-brand);
-    background: linear-gradient(180deg, #ffa53d 0%, #ff8200 55%, #e06e00 100%);
-    box-shadow:
-      0 10px 26px -8px rgba(255, 130, 0, 0.75),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      0 0 0 1px rgba(200, 95, 0, 0.6);
-    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
   }
-  .glow-btn:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 14px 30px -8px rgba(255, 130, 0, 0.85),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 0 0 1px rgba(200, 95, 0, 0.6);
-  }
-  .glow-btn:active {
-    transform: translateY(1px) scale(0.985);
-  }
-  .glow-btn:focus-visible {
+  .btn:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
-  .glow-btn:disabled {
-    opacity: 0.7;
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
     cursor: default;
   }
-  .glow-btn svg {
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .btn svg {
     width: 16px;
     height: 16px;
-    transition: transform 0.2s;
+    flex: none;
+    transition: transform 0.15s;
   }
-  .glow-btn:hover svg {
+  .btn:hover svg[data-arrow] {
     transform: translateX(3px);
   }
-  .glow-btn[data-busy="true"] {
+  .btn-primary {
+    border: 0;
+    color: #000;
+    background: #ff8200;
+    box-shadow: 0 18px 42px -22px rgba(255, 130, 0, 0.65);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 46px -18px rgba(255, 130, 0, 0.85);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 10px 26px -18px rgba(255, 130, 0, 0.6);
+  }
+  .btn-secondary {
+    border: 1px solid #fff;
+    color: #fff;
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .btn-secondary:active {
+    transform: translateY(1px);
+  }
+  :root.light .btn-secondary {
+    border-color: #17181d;
+    color: #17181d;
+  }
+  :root.light .btn-secondary:hover {
+    background: rgba(23, 24, 29, 0.06);
+  }
+  .btn-ghost {
+    border: 0;
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  .btn-ghost:active {
+    transform: translateY(1px);
+  }
+  .btn[data-busy="true"] {
     pointer-events: none;
   }
-  .glow-btn[data-busy="true"]::after {
+  .btn[data-busy="true"]::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
     animation: d8-shine 0.9s linear infinite;
-  }
-
-  /* Pill button (menu footer, secondary actions) */
-  .pill-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 12px;
-    border: 1px solid var(--field-line);
-    background: var(--field);
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 15px;
-    transition: border-color 0.15s, transform 0.15s;
-    cursor: pointer;
-  }
-  .pill-btn:hover {
-    border-color: rgba(255, 130, 0, 0.6);
-  }
-  .pill-btn:active {
-    transform: scale(0.97);
   }
 
   /* Square icon button (storm, sound, theme, close) */
@@ -274,18 +298,21 @@ h1, h2, h3 {
     background: rgba(255, 255, 255, 0.25);
   }
 
-  /* Solid surfaces for tool screens: glass never sits behind small text */
+  /* Cards and panels: 16px frosted glass with a hairline border. The fill is
+     near-opaque so text on it keeps its contrast. */
   .card {
     border-radius: 16px;
     border: 1px solid var(--line);
-    background: var(--panel);
+    background: color-mix(in srgb, var(--panel) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
   }
 
   /* High-contrast form field (16px text so iOS doesn't zoom) */
   .input {
     display: block;
     width: 100%;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--field-line);
     background: var(--field);
     color: var(--ink);

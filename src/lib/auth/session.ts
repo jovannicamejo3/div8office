@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -12,8 +13,11 @@ export type Session = {
   isAdmin: boolean;
 };
 
-/** The signed-in staff member, or null. Checks the database, not just the cookie. */
-export async function getSession(): Promise<Session | null> {
+/**
+ * The signed-in staff member, or null. Checks the database, not just the cookie.
+ * Wrapped in React's cache() so the header, menu and page share one lookup per request.
+ */
+export const getSession = cache(async function getSession(): Promise<Session | null> {
   await connection();
   const sessionId = verifySessionCookie((await cookies()).get(SESSION_COOKIE)?.value);
   if (!sessionId) return null;
@@ -31,7 +35,7 @@ export async function getSession(): Promise<Session | null> {
   if (new Date(data.expires_at).getTime() < Date.now()) return null;
 
   return { sessionId: data.id, keyId: key.id, name: key.name, isAdmin: key.is_admin };
-}
+});
 
 /** Data Access Layer gate: every page or action that touches data calls this. */
 export async function requireSession(): Promise<Session> {

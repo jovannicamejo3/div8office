@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GlowLink } from "@/components/glow-button";
+import { ButtonLink } from "@/components/button";
 import { ToolGlyph } from "@/components/icons";
 import { PLACEHOLDER_TOOLS } from "@/lib/tools";
 
@@ -26,11 +26,11 @@ export default async function ToolPlaceholder({ params }: PageProps<"/[tool]">) 
         <div className="mx-auto mb-5 grid size-14 place-items-center rounded-2xl border border-line bg-panel [&_svg]:size-7 [&_svg]:fill-none [&_svg]:stroke-brand [&_svg]:stroke-[1.8]">
           <ToolGlyph icon={tool.icon} />
         </div>
-        <h1 className="mb-2 text-[28px] font-bold text-ink">{tool.label}</h1>
+        <h1 className="font-display mb-2 text-[28px] text-ink">{tool.label}</h1>
         <p className="text-mute">This tool gets built in a later phase. The menu and sign-in are ready now.</p>
-        <GlowLink href="/" className="mx-auto mt-5">
+        <ButtonLink href="/" className="mx-auto mt-5">
           Back to dashboard
-        </GlowLink>
+        </ButtonLink>
       </div>
     </div>
   );

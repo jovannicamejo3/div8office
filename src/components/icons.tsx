@@ -3,7 +3,6 @@ import type { ToolIcon } from "@/lib/tools";
 // Line icons from the prototype (docs/design/index.html). 24x24, stroke only.
 const TOOL_PATHS: Record<ToolIcon, React.ReactNode> = {
   grid: (<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>),
-  bell: (<><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 20a2 2 0 0 0 4 0" /></>),
   briefcase: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>),
   sign: (<><path d="M4 18c3-6 5-9 7-9s0 6 2 6 3-4 5-4" /><path d="M4 21h16" /></>),
   log: (<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></>),
@@ -34,6 +33,7 @@ const UI = {
   sound: (<><path d="M4 10v4h4l5 4V6L8 10z" /><path d="M16.5 9a4 4 0 0 1 0 6" /></>),
   theme: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  chevron: <path d="M9 6l6 6-6 6" />,
 } as const;
 
 export function UiIcon({ name, strokeWidth }: { name: keyof typeof UI; strokeWidth?: number }) {

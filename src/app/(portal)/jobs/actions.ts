@@ -24,6 +24,23 @@ export async function addJob(
 
   if (!name) return { error: "Job name is required." };
 
+  // Optional schedule (only sent once the job_schedule migration is applied).
+  const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const startDate = String(formData.get("start_date") ?? "").trim();
+  const endDate = String(formData.get("end_date") ?? "").trim();
+  const crew = String(formData.get("crew") ?? "").trim();
+  const schedule: Record<string, string> = {};
+  if (startDate) {
+    if (!isDate(startDate)) return { error: "Start date isn't a valid date." };
+    schedule.start_date = startDate;
+  }
+  if (endDate) {
+    if (!isDate(endDate)) return { error: "End date isn't a valid date." };
+    if (startDate && endDate < startDate) return { error: "End date can't be before the start date." };
+    schedule.end_date = endDate;
+  }
+  if (crew) schedule.crew = crew.slice(0, 200);
+
   // Find the GC by name (case-insensitive), or create it.
   let gcCompanyId: string | null = null;
   if (gcName) {
@@ -50,9 +67,10 @@ export async function addJob(
 
   const { error } = await supabase
     .from("jobs")
-    .insert({ name, address, gc_company_id: gcCompanyId, status });
+    .insert({ name, address, gc_company_id: gcCompanyId, status, ...schedule });
   if (error) return { error: error.message };
 
   revalidatePath("/jobs");
+  revalidatePath("/");
   return { ok: true };
 }

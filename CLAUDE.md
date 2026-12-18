@@ -32,60 +32,89 @@ The look and behaviour come from `docs/design/design-brief.md` and the working p
 
 ## Brand and design tokens
 
-- **Logos** (official files from div8windowsanddoors.com) are in `public/brand/`:
-  - `logo-white-accent.png` for the dark theme
-  - `logo-horizontal-orange.png` for the light theme
-  - `icon.png`, the square mark
-  `<ThemedLogo>` in `src/components/logo.tsx` picks the right one with CSS, so there is no flash.
-- **Orange:** `#FF8200`. Buttons use the gradient `#FFA53D → #FF8200 → #E06E00`, with dark text `#1A0D00`.
+Match the public site, https://www.div8windowsanddoors.com. `prompt-home-v2.md` (repo root) is the
+latest design request and overrides `docs/design/design-brief.md` where they differ.
+
+- **Logos** (official files from the site) are in `public/brand/`:
+  - `logo-mark-orange.png` + `logo-wordmark-white.png`: the site's `Logo_white-accent.png`
+    split in two, because in the original the mark touches "DIVISION EIGHT". Used on dark.
+  - `logo-horizontal-orange.png` for the light theme; `icon.png`, the square mark.
+  `<Logo>` / `<ThemedLogo>` in `src/components/logo.tsx` pick the right one with CSS, so there is no flash.
+- **Fonts:** **Cremona** for display headings: uppercase, thin, wide serif caps, via the
+  `.font-display` class. It's self-hosted from `public/fonts/cremona-regular.ttf` (the site's
+  own file; a commercial font by Chandra Vultype, so check the license covers this app) through
+  `next/font/local`, with Marcellus/Georgia fallbacks. **Spline Sans** for body, labels and buttons.
+- **Orange:** `#FF8200`, with black text on orange.
 - **Grounds:**
   - dark `#0A0C11` is the default
   - light `#F6F6F8`, with gray text `#474747`
   The theme is a `.light` class on `<html>`, set before paint by an inline script in
-  `src/app/layout.tsx` and saved in localStorage (`d8-theme`). Use the Tailwind `light:` variant.
+  `src/app/layout.tsx`, saved in localStorage (`d8-theme`) and toggled from the profile menu. Use
+  the Tailwind `light:` variant.
 - **CSS variables:** `--bg --ink --mute --card --panel --line --field --field-line`, exposed as
   `bg-bg text-ink text-mute bg-panel border-line bg-field border-field-line`.
-- **Type:** Spline Sans, 700 weight and -0.035em tracking for headlines. Cremona and Marcellus
-  are not used.
-- **Timing:** about 0.15s for hovers, 0.35–0.5s for bigger moves, ease `[0.2, 0.9, 0.2, 1]`.
+- **Buttons:** always use `<Button>` / `<ButtonLink>` (`src/components/button.tsx`). Square
+  corners (radius 0), 0.15s transitions.
+  - `primary`: solid `#FF8200`, black text, glow `0 18px 42px -22px rgba(255,130,0,.65)`; lifts 1px on hover, pushes down on press
+  - `secondary`: transparent, 1px white border (dark in the light theme)
+  - `ghost`: no border
+- **Inputs and cards:**
+  - inputs: radius 16px, hairline border, focus ring `0 0 0 4px rgba(255,130,0,.16)`
+  - cards and panels (`.card`): radius 16px, near-opaque frosted glass, hairline border
+- **Timing:** 0.15s for hovers, about 0.35s for bigger moves (the drawer, the segmented pill).
 
 ### Rules
 
-- **Forms and tool screens stay high-contrast.**
-  - Glass is decoration only.
-  - Fields (`.input`, KeyInput) are solid `--field`, with a `--field-line` border of at least 3:1.
-  - Tool screens use the solid `.card` / `bg-panel`, never glass behind small text.
-- **Respect `prefers-reduced-motion`.** CSS animations stop, Motion drops transforms, and the
-  canvas draws one still frame with no lightning.
-- **Mobile first.** Check every screen at 375px wide (no sideways scroll), then on an iPad.
+- **Forms and tool screens stay high-contrast.** Fields are solid `--field`. Glass is near-opaque,
+  and small menus (the profile dropdown) are solid `bg-panel`.
+- **Respect `prefers-reduced-motion`.** CSS animations stop, Motion drops transforms (the drawer
+  appears without sliding), and the sky canvas draws one still frame.
+- **The page ends at the footer.** `<body>` is the only height owner (`min-h-dvh` flex column);
+  overscroll is off; the fixed sky layer is clipped to the screen. Don't add `100vh` sections.
+- **Check every screen at 375px, 820px (iPad) and desktop width**, with no sideways scroll.
 
 ## Reusable components (`src/components/`)
 
 | Component | What it is |
 |---|---|
-| `GlassCard` | Frosted card (blur 16px, radius 22px, deep shadow, hairline ring, pointer glow). A `motion.div`. |
-| `GlowButton` / `GlowLink` | Glossy orange gradient button. It lifts on hover and presses on click; `busy` shows a moving shine. |
-| `KeyInput` | `D8` prefix + three 4-character boxes. Auto-advance, Backspace goes back, paste or type a whole key into any box. Submits a hidden field. |
-| `SideMenu` | Menu button + slide-in panel with search, grouped numbered tiles and keyboard shortcuts (see below). |
-| `ToolTiles` | The grouped, numbered tool tiles. Used by the menu and the dashboard. |
-| `SkyBackground` | Glow, light rays, and a canvas of drifting dust, with an optional storm-rain mode and soft lightning. |
-| `AmbienceProvider` / `AmbienceButtons` | Theme, storm, rain sound (Web Audio), toasts, and Motion settings. |
-| `TopBar`, `SiteFooter`, `ThemedLogo`, `ToolGlyph`, `UiIcon` | Shell pieces and icons. |
+| `Button` / `ButtonLink` | The only buttons: `primary`, `secondary`, `ghost`; `size="sm"`; `arrow`, `icon`, `busy`. |
+| `GlassCard` | Frosted card with a pointer-following glow; a `motion.div` (used for the sign-in card). |
+| `KeyInput` | `D8` prefix + three 4-character boxes. Auto-advance, Backspace goes back, paste or type a whole key. |
+| `SideMenu` | Three-line menu button + left drawer (see below). |
+| `ProfileMenu` / `Avatar` | Avatar-with-initials button; menu with Account, Theme, Sign out. |
+| `JobsCalendarPanel` | Home and `/jobs`: Calendar (week/month) or Jobs list; today in orange; jobs link to `/jobs/<id>`. |
+| `Segmented` | Toggle with a sliding orange pill (tab semantics, arrow keys). |
+| `StatusChip` | Job status chip. |
+| `SkyBackground` | Glow, light rays and a canvas of drifting dust (no rain). |
+| `AmbienceProvider` / `ThemeToggleButton` | Theme, toasts, the sky and Motion's reduced-motion setting. |
+| `TopBar`, `SiteFooter`, `Logo`, `ThemedLogo`, `ToolGlyph`, `UiIcon` | Shell pieces and icons. |
 
-### Side menu keys
+### Menu drawer
 
-- `M` toggles the menu.
-- `/` opens it with search focused.
-- `1`–`9` jump to that tool while the menu is open. Tools 10 and up can be typed into the search.
-- `Enter` in search opens the first match.
-- `Esc` closes the menu, and focus returns to the Menu button.
-- The page behind the open menu is `inert`.
+- Opened by the three-line icon or `M`.
+- About 360px wide (full width on phones), full height, dark frosted glass over a blurred scrim.
+- Top: the logo, a close button and search (`/` focuses it).
+- Then every page as a full-width button (at least 52px, radius 16), grouped Home / Field / Sales /
+  Office. The current page is filled orange.
+- Pinned at the bottom: a profile block with Account and Sign out.
+- Keys: `M` toggles, `Esc` and a scrim click close it, arrow keys/Home/End move through the
+  buttons, and `Enter` opens one. Focus returns to the menu icon, and the page behind is `inert`.
 
-### Tools
+### Pages and tools
 
-Tools are listed in `src/lib/tools.ts`. Their order sets the numbers. Tools without `ready: true`
-get a placeholder page from `src/app/(portal)/[tool]/page.tsx`. To build a real tool, create
-`src/app/(portal)/<slug>/page.tsx` and set `ready: true`.
+`src/lib/tools.ts` is the single list of pages. It drives the drawer, its search and the
+placeholder routes. Pages without `ready: true` get a placeholder from
+`src/app/(portal)/[tool]/page.tsx`. Account is `hiddenFromMenu`, because it's reached from the profile
+block. To build a real tool, create `src/app/(portal)/<slug>/page.tsx` and set `ready: true`.
+
+### Home screen
+
+- **Greeting:** "Hello, {first name}" with today's date, in Miami time (`src/lib/dates.ts`).
+- **Main area:** Needs attention + Quick actions (40%) and the Jobs / Calendar panel (60%). On
+  phones they stack, with Jobs first.
+- **Below:** Recent activity and Recent job photos.
+- **No invented data.** A section whose tool doesn't exist yet shows "Coming soon" (sign-offs,
+  punch lists, activity, photos). "New leads not contacted" is a real count of `leads` with status `new`.
 
 ## Layout
 
@@ -93,22 +122,23 @@ get a placeholder page from `src/app/(portal)/[tool]/page.tsx`. To build a real 
 src/
   proxy.ts                    first gate: signed session cookie on every request
   app/
-    layout.tsx                fonts, theme script, AmbienceProvider (sky, toasts), noindex
+    layout.tsx                fonts (Spline Sans, Cremona), theme script, AmbienceProvider, noindex
     sign-in/                  key sign-in screen, server action, /sign-in/expired cookie reset
-    (portal)/                 signed-in shell: TopBar + SideMenu, SessionGuard, page transition
-      page.tsx                dashboard (greeting, office hours, tool launcher)
-      jobs/                   Jobs list + add-job form
-      [tool]/page.tsx         placeholder page for each tool that isn't built yet
+    (portal)/                 signed-in shell: TopBar (SideMenu + ProfileMenu), page transition
+      page.tsx                home screen
+      jobs/                   Jobs / Calendar + add-job form; jobs/[id] job page
+      [tool]/page.tsx         placeholder page for each page that isn't built yet
       actions.ts              sign out
     robots.ts, manifest.ts
   components/                 see the table above
   lib/
-    auth/{keys,cookie,session}.ts   key hashing, signed cookie, requireSession()
+    auth/{keys,cookie,session}.ts   key hashing, signed cookie, requireSession() (cached per request)
     supabase/admin.ts         server-only Supabase client (secret key)
-    tools.ts                  the menu's tools, groups and numbers
-    data.ts, types.ts         Jobs queries and types
+    tools.ts                  the single list of pages
+    data.ts, types.ts, dates.ts     queries, types, calendar-date helpers
 scripts/create-key.mjs        create a staff key (prints it once)
 supabase/migrations/          SQL migrations (the source of truth for the schema)
+supabase/snippets/            SQL for the Supabase SQL Editor (create an access key)
 docs/design/                  design brief + prototype
 ```
 
@@ -145,6 +175,8 @@ docs/design/                  design brief + prototype
   `is_staff()` from the earlier Supabase Auth design, now unused). RLS is on.
 - `20261218011531_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
   on with no policies, so only the server's secret key can read them.
+- `20261218024440_job_schedule.sql`: `jobs.start_date`, `end_date`, `crew` for the calendar.
+  `getJobs()` works without it (`scheduleReady: false`, and the calendar shows "coming soon").
 - Schema changes go in a new migration file. Never edit an applied migration.
 
 ## Environment (`.env.local`, all server-only)
@@ -183,7 +215,7 @@ npm run lint
    - Sign-offs: GC/client sign-off links at `/s/[token]`, which need their own public path in the proxy.
    - Daily logs, Job photos (Supabase Storage), Punch lists.
    - Leads, Estimate calculator, Site visits.
-   - Job chats, Documents, ADP sign-off sheets, Office news, Account.
+   - Job chats, Documents, ADP sign-off sheets, Account.
 4. **Telegram job bot:** a webhook route (`src/app/api/telegram/route.ts`, exempted in the proxy
    and verified by Telegram's secret header). Field crews send photos and notes to a job and get
    alerts. Contacts link through `contacts.telegram_chat_id`.

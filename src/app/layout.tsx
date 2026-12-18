@@ -1,8 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Spline_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { AmbienceProvider } from "@/components/ambience";
 import { RegisterServiceWorker } from "@/components/register-sw";
 import "./globals.css";
+
+// Cremona: the display face on div8windowsanddoors.com (commercial font by
+// Chandra Vultype, self-hosted from the site's own file).
+const cremona = localFont({
+  src: "../../public/fonts/cremona-regular.ttf",
+  variable: "--font-cremona",
+  weight: "400",
+  display: "swap",
+  fallback: ["Marcellus", "Georgia", "serif"],
+});
 
 const splineSans = Spline_Sans({
   variable: "--font-spline-sans",
@@ -35,11 +46,11 @@ const themeScript = `try{var t=localStorage.getItem("d8-theme");if(t==="light"||
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${splineSans.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${splineSans.variable} ${cremona.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <AmbienceProvider>{children}</AmbienceProvider>
         <RegisterServiceWorker />
       </body>

@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useAnimationControls } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { GlassCard } from "@/components/glass-card";
-import { GlowButton } from "@/components/glow-button";
+import { Button } from "@/components/button";
 import { EMPTY_KEY, KeyInput, isKeyComplete, type KeyInputHandle, type KeyParts } from "@/components/key-input";
 import { LogoMark } from "@/components/logo";
 import { signIn } from "./actions";
@@ -49,7 +49,7 @@ export function SignInCard({ next }: { next?: string }) {
         <motion.div
           key="gate"
           className="flex w-full flex-col items-center"
-          initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+          initial={{ opacity: 0, y: -8, filter: "blur(4px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -12, scale: 0.97, filter: "blur(6px)" }}
           transition={{ duration: 0.45, ease: SNAP }}
@@ -63,7 +63,7 @@ export function SignInCard({ next }: { next?: string }) {
             </span>
           </div>
 
-          <h1 className="mb-3.5 max-w-[14ch] text-center text-[clamp(40px,11vw,76px)] leading-[1.02] font-bold text-ink">
+          <h1 className="font-display mb-4 max-w-[16ch] text-center text-[clamp(34px,9vw,64px)] leading-[1.05] text-ink">
             Welcome back.
           </h1>
           <p className="mb-7 max-w-[46ch] text-center text-[17px] text-mute">
@@ -100,9 +100,9 @@ export function SignInCard({ next }: { next?: string }) {
                     </p>
                   )}
                 </div>
-                <GlowButton type="submit" busy={pending} arrow className="w-full">
+                <Button type="submit" busy={pending} arrow className="w-full">
                   {pending ? "Checking…" : "Sign in"}
-                </GlowButton>
+                </Button>
               </form>
             </GlassCard>
           </motion.div>

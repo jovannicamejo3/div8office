@@ -7,8 +7,10 @@ import { motion } from "motion/react";
 export default function PortalTemplate({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10, scale: 0.99, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      // Starts slightly above and eases down: moving content down first would
+      // briefly add scroll height past the footer.
+      initial={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none", transform: "none" } }}
       transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
     >
       {children}

@@ -1,32 +1,36 @@
 import Image from "next/image";
 
 // Official Division Eight logo files from div8windowsanddoors.com (public/brand/).
-const LOGOS = {
-  // White wordmark with orange mark: for the dark theme.
-  white: { src: "/brand/logo-white-accent.png", width: 2182, height: 592 },
-  // Orange horizontal wordmark: for the light theme.
-  orange: { src: "/brand/logo-horizontal-orange.png", width: 2364, height: 410 },
-} as const;
+// The site's white logo file has its orange mark touching the "DIVISION EIGHT"
+// text, so it is split into two files (logo-mark-orange.png and
+// logo-wordmark-white.png) and set side by side with a gap.
+const ORANGE = { src: "/brand/logo-horizontal-orange.png", width: 2364, height: 410 };
+const MARK = { src: "/brand/logo-mark-orange.png", width: 607, height: 544 };
+const WORDMARK = { src: "/brand/logo-wordmark-white.png", width: 1505, height: 559 };
+const ALT = "Division Eight Windows & Doors";
 
+/**
+ * variant "white": orange mark + white "DIVISION EIGHT", for dark backgrounds.
+ * variant "orange": the orange horizontal wordmark, for light backgrounds.
+ * Size it with a height class (e.g. h-8); the width follows.
+ */
 export function Logo({
   variant,
   className,
   priority,
 }: {
-  variant: keyof typeof LOGOS;
+  variant: "white" | "orange";
   className?: string;
   priority?: boolean;
 }) {
-  const logo = LOGOS[variant];
+  if (variant === "orange") {
+    return <Image src={ORANGE.src} width={ORANGE.width} height={ORANGE.height} alt={ALT} priority={priority} className={`w-auto ${className ?? ""}`} />;
+  }
   return (
-    <Image
-      src={logo.src}
-      width={logo.width}
-      height={logo.height}
-      alt="Division Eight Windows & Doors"
-      className={`w-auto ${className ?? ""}`}
-      priority={priority}
-    />
+    <span role="img" aria-label={ALT} className={`inline-flex items-center gap-[0.32em] ${className ?? ""}`}>
+      <Image src={MARK.src} width={MARK.width} height={MARK.height} alt="" priority={priority} className="h-full w-auto" />
+      <Image src={WORDMARK.src} width={WORDMARK.width} height={WORDMARK.height} alt="" priority={priority} className="h-[88%] w-auto" />
+    </span>
   );
 }
 
