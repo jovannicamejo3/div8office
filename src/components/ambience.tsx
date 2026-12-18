@@ -2,7 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { createContext, use, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { SkyBackground } from "./sky-background";
+import { Backdrop } from "./backdrop";
 
 type Theme = "dark" | "light";
 
@@ -29,18 +29,9 @@ function subscribeTheme(cb: () => void) {
 }
 const readTheme = (): Theme => (document.documentElement.classList.contains("light") ? "light" : "dark");
 
-// ---- reduced motion
-function subscribeReduced(cb: () => void) {
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-}
-const readReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Theme, toasts, the night-sky backdrop and Motion's reduced-motion setting. */
+/** Theme, toasts, the portal backdrop and Motion's reduced-motion setting. */
 export function AmbienceProvider({ children }: { children: ReactNode }) {
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "dark" as Theme);
-  const reduced = useSyncExternalStore(subscribeReduced, readReduced, () => false);
   const [toastMsg, setToastMsg] = useState<{ id: number; text: string } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -53,7 +44,7 @@ export function AmbienceProvider({ children }: { children: ReactNode }) {
   const toggleTheme = useCallback(() => {
     const next = readTheme() === "light" ? "dark" : "light";
     document.documentElement.classList.toggle("light", next === "light");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f6f6f8" : "#0a0c11");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f6f6f8" : "#0a0a0a");
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {}
@@ -62,7 +53,7 @@ export function AmbienceProvider({ children }: { children: ReactNode }) {
   return (
     <AmbienceContext value={{ theme, toggleTheme, toast }}>
       <MotionConfig reducedMotion="user">
-        <SkyBackground theme={theme} still={reduced} />
+        <Backdrop />
         {children}
         <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
           <AnimatePresence>

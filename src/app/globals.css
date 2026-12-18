@@ -3,20 +3,22 @@
 /* Light theme is a class on <html>, set before first paint (see layout.tsx). */
 @custom-variant light (&:where(.light, .light *));
 
-/* Division Eight portal tokens (docs/design/design-brief.md).
+/* Division Eight portal tokens: "matte minimal". Neutral charcoal and gray
+   only (no blue/navy tints); orange #FF8200 is the only accent.
    Dark is the default ground; .light swaps grounds, same layout. */
 :root {
   color-scheme: dark;
-  --bg: #0a0c11;
-  --ink: #f2f3f8;
-  --mute: #a9afbc;              /* 8.7:1 on --bg */
-  --card: rgba(16, 18, 27, 0.92);
-  --panel: #12141b;             /* solid surface for tool screens and forms */
-  --line: rgba(242, 243, 248, 0.09);
-  --field: #171a23;             /* solid, so field text never sits on glass */
+  --bg: #0a0a0a;                /* dark sections of div8windowsanddoors.com */
+  --ink: #ffffff;
+  --mute: #9a9a9a;              /* secondary text: 7.4:1 on --bg, 6.6:1 on --panel */
+  --card: rgba(22, 22, 22, 0.72);  /* glass panels */
+  --panel: #161616;             /* solid surface (dropdowns, toasts) */
+  --line: rgba(255, 255, 255, 0.08);
+  --field: #141414;             /* solid, so field text never sits on glass */
   --field-line: rgba(224, 224, 224, 0.32); /* #E0E0E0 at low opacity; still a 3:1 field boundary */
+  --header: rgba(10, 10, 10, 0.6);
   --glow: rgba(255, 130, 0, 0.18);
-  --scrim: rgba(5, 6, 10, 0.55);
+  --scrim: rgba(0, 0, 0, 0.55);
 }
 
 :root.light {
@@ -30,7 +32,8 @@
   --field: #ffffff;
   --field-line: rgba(23, 24, 29, 0.42);
   --glow: rgba(255, 130, 0, 0.14);
-  --scrim: rgba(20, 22, 28, 0.35);
+  --header: rgba(246, 246, 248, 0.7);
+  --scrim: rgba(20, 20, 20, 0.35);
 }
 
 @theme inline {
@@ -39,7 +42,7 @@
   --color-brand: #ff8200;
   --color-brand-hi: #ffa53d;
   --color-brand-lo: #e06e00;
-  --color-on-brand: #1a0d00;
+  --color-on-brand: #000000;
   --color-bg: var(--bg);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
@@ -48,6 +51,23 @@
   --color-field: var(--field);
   --color-field-line: var(--field-line);
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* "Matte minimal" backdrop (src/components/backdrop.tsx): one fixed layer
+   behind everything, no animation. Fixed + contained, so it never adds
+   scroll height. Layers, top to bottom: film grain (SVG feTurbulence noise at
+   5% opacity), orange glow top right, fainter glow bottom left, the ground. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29' opacity='0.05'/%3E%3C/svg%3E") repeat,
+    radial-gradient(50% 45% at 100% 0%, rgba(255, 130, 0, 0.11), transparent 100%),
+    radial-gradient(50% 45% at 0% 100%, rgba(255, 130, 0, 0.05), transparent 100%),
+    var(--bg);
 }
 
 /* The page ends at the footer: no rubber-band overscroll into empty sky
@@ -90,13 +110,11 @@ body {
   .glass {
     position: relative;
     border-radius: 16px;
+    border: 1px solid var(--line);
     background: var(--card);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    box-shadow:
-      0 30px 80px -20px rgba(0, 0, 0, 0.45),
-      0 0 0 1px var(--line),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
     overflow: hidden;
   }
   .glass::before {
@@ -209,7 +227,7 @@ body {
     animation: d8-shine 0.9s linear infinite;
   }
 
-  /* Square icon button (storm, sound, theme, close) */
+  /* Square icon button (theme, close, menu) */
   .icon-btn {
     width: 40px;
     height: 40px;
@@ -303,9 +321,9 @@ body {
   .card {
     border-radius: 16px;
     border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--panel) 86%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
+    background: var(--card);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   /* High-contrast form field (16px text so iOS doesn't zoom) */
@@ -342,7 +360,7 @@ body {
 }
 
 /* Respect reduced motion everywhere CSS animates. Motion (Framer Motion) is
-   set to reducedMotion="user" and the canvas draws one still frame. */
+   set to reducedMotion="user". The backdrop never animates. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

@@ -158,7 +158,7 @@ export function SideMenu({
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="fixed inset-y-0 left-0 z-50 flex w-full flex-col border-r border-line bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] shadow-[30px_0_80px_-30px_rgba(0,0,0,.7)] outline-none backdrop-blur-[22px] backdrop-saturate-[1.4] sm:w-[360px]"
+                  className="fixed inset-y-0 left-0 z-50 flex w-full flex-col border-r border-line bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] shadow-[30px_0_80px_-30px_rgba(0,0,0,.7)] outline-none backdrop-blur-[22px] sm:w-[360px]"
                 >
                   {/* Top: logo, close, search */}
                   <div className="flex-none px-4 pt-[max(16px,env(safe-area-inset-top))]">

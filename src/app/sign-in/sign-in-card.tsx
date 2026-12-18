@@ -58,7 +58,7 @@ export function SignInCard({ next }: { next?: string }) {
           <div className="relative mb-9 grid size-[92px] place-items-center" aria-hidden="true">
             <span className="absolute -inset-[14px] rounded-[30px] border border-brand/20 bg-brand/[0.04]" />
             <span className="absolute -inset-[28px] rounded-[38px] border border-brand/10" />
-            <span className="relative grid size-[92px] animate-[d8-float_6s_ease-in-out_infinite] place-items-center rounded-3xl bg-[linear-gradient(160deg,#2a2d38,#12141b)] shadow-[0_18px_42px_-16px_rgba(255,130,0,.55),inset_0_1px_0_rgba(255,255,255,.14),0_0_0_1px_rgba(255,255,255,.06)] light:bg-[linear-gradient(160deg,#fff,#eceef3)]">
+            <span className="relative grid size-[92px] animate-[d8-float_6s_ease-in-out_infinite] place-items-center rounded-3xl bg-[linear-gradient(160deg,#262626,#121212)] shadow-[0_18px_42px_-16px_rgba(255,130,0,.55),inset_0_1px_0_rgba(255,255,255,.14),0_0_0_1px_rgba(255,255,255,.06)] light:bg-[linear-gradient(160deg,#fff,#ededed)]">
               <LogoMark className="h-auto w-[58px]" />
             </span>
           </div>
