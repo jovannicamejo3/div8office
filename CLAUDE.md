@@ -45,8 +45,16 @@ latest design request and overrides `docs/design/design-brief.md` where they dif
   own file; a commercial font by Chandra Vultype, so check the license covers this app) through
   `next/font/local`, with Marcellus/Georgia fallbacks. **Spline Sans** for body, labels and buttons.
 - **Orange:** `#FF8200`, with black text on orange.
+- **Background ("matte minimal"):** one fixed CSS layer (`<Backdrop>`, `.backdrop` in
+  globals.css) with no canvas, no animation and no JavaScript:
+  - solid `#0A0A0A` (the dark sections of the public site)
+  - an orange glow `rgba(255,130,0,.11)` at the top right (50% × 45%)
+  - a fainter one, `.05`, at the bottom left
+  - an SVG `feTurbulence` film grain at 5% opacity
+  Neutral charcoal and gray only, no blue or navy tints; orange is the only accent (red only for errors).
+- **Text:** white for primary text, `#9A9A9A` for secondary.
 - **Grounds:**
-  - dark `#0A0C11` is the default
+  - dark `#0A0A0A` is the default
   - light `#F6F6F8`, with gray text `#474747`
   The theme is a `.light` class on `<html>`, set before paint by an inline script in
   `src/app/layout.tsx`, saved in localStorage (`d8-theme`) and toggled from the profile menu. Use
@@ -60,7 +68,9 @@ latest design request and overrides `docs/design/design-brief.md` where they dif
   - `ghost`: no border
 - **Inputs and cards:**
   - inputs: radius 16px, hairline border, focus ring `0 0 0 4px rgba(255,130,0,.16)`
-  - cards and panels (`.card`): radius 16px, near-opaque frosted glass, hairline border
+  - cards and panels (`.card`, `.glass`): `rgba(22,22,22,.72)`, 1px `rgba(255,255,255,.08)`
+    border, radius 16px, `backdrop-filter: blur(16px)`
+  - header bar: `rgba(10,10,10,.6)` with the same blur (`--header`)
 - **Timing:** 0.15s for hovers, about 0.35s for bigger moves (the drawer, the segmented pill).
 
 ### Rules
@@ -68,9 +78,9 @@ latest design request and overrides `docs/design/design-brief.md` where they dif
 - **Forms and tool screens stay high-contrast.** Fields are solid `--field`. Glass is near-opaque,
   and small menus (the profile dropdown) are solid `bg-panel`.
 - **Respect `prefers-reduced-motion`.** CSS animations stop, Motion drops transforms (the drawer
-  appears without sliding), and the sky canvas draws one still frame.
+  appears without sliding). The backdrop never animates.
 - **The page ends at the footer.** `<body>` is the only height owner (`min-h-dvh` flex column);
-  overscroll is off; the fixed sky layer is clipped to the screen. Don't add `100vh` sections.
+  overscroll is off; the fixed backdrop layer is `contain: strict`. Don't add `100vh` sections.
 - **Check every screen at 375px, 820px (iPad) and desktop width**, with no sideways scroll.
 
 ## Reusable components (`src/components/`)
@@ -84,9 +94,9 @@ latest design request and overrides `docs/design/design-brief.md` where they dif
 | `ProfileMenu` / `Avatar` | Avatar-with-initials button; menu with Account, Theme, Sign out. |
 | `JobsCalendarPanel` | Home and `/jobs`: Calendar (week/month) or Jobs list; today in orange; jobs link to `/jobs/<id>`. |
 | `Segmented` | Toggle with a sliding orange pill (tab semantics, arrow keys). |
-| `StatusChip` | Job status chip. |
-| `SkyBackground` | Glow, light rays and a canvas of drifting dust (no rain). |
-| `AmbienceProvider` / `ThemeToggleButton` | Theme, toasts, the sky and Motion's reduced-motion setting. |
+| `StatusChip` | Job status chip: neutral, with orange for jobs on site (in progress, punch list). |
+| `Backdrop` | The fixed "matte minimal" background layer (CSS only). |
+| `AmbienceProvider` / `ThemeToggleButton` | Theme, toasts, the backdrop and Motion's reduced-motion setting. |
 | `TopBar`, `SiteFooter`, `Logo`, `ThemedLogo`, `ToolGlyph`, `UiIcon` | Shell pieces and icons. |
 
 ### Menu drawer

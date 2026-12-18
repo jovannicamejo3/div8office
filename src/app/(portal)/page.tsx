@@ -75,8 +75,8 @@ async function NeedsAttention() {
   return (
     <Panel title="Needs attention">
       {allClear && (
-        <p className="mb-2 flex items-center gap-2 rounded-xl bg-emerald-400/10 px-3 py-2 text-sm text-emerald-200 light:bg-emerald-50 light:text-emerald-900">
-          <span aria-hidden="true">✓</span> All clear. Nothing is waiting on anyone right now.
+        <p className="mb-2 flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm text-ink">
+          <span aria-hidden="true" className="font-bold text-brand light:text-[#a34f00]">✓</span> All clear. Nothing is waiting on anyone right now.
         </p>
       )}
       <ul className="divide-y divide-line">
