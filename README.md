@@ -49,7 +49,7 @@ All server-only (see `.env.example`):
 ### Run it locally
 
 1. Fill in `.env.local` (above), including `CHROMIUM_PATH` so signing can print the PDF.
-2. Apply the migrations, including `20261219000000_signoff_sheets.sql` (tables, lock triggers,
+2. Apply the migrations, including `20261218220751_signoff_sheets.sql` (tables, lock triggers,
    Storage buckets, templates v1 and terms v1).
 3. Seed the demo job (551 Bay Point Rd, GC Mocca Group, proposal 1091479 rev 8: 38 openings,
    5 plan sheets). It's safe to re-run:

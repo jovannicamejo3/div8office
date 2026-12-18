@@ -196,7 +196,7 @@ docs/design/                  design brief + prototype
   on with no policies, so only the server's secret key can read them.
 - `20261218024440_job_schedule.sql`: `jobs.start_date`, `end_date`, `crew` for the calendar.
   `getJobs()` works without it (`scheduleReady: false`, and the calendar shows "coming soon").
-- `20261219000000_signoff_sheets.sql`: job setup (`buildings`, `floors`, `rooms`, `openings`,
+- `20261218220751_signoff_sheets.sql`: job setup (`buildings`, `floors`, `rooms`, `openings`,
   `plan_sheets`, `plan_sheet_rooms`), versioned `signoff_terms` and `signoff_templates`, `sheets`,
   `sheet_issues`, `sheet_marks`, `signatures`, `sign_links`, `sheet_events`, `sheet_shares`,
   `audit_log`, and the private Storage buckets `plan-sheets`, `signoff-photos`, `signoff-pdfs`.
