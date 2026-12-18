@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col">
+    <div className="relative z-10 flex flex-1 flex-col">
       <TopBar homeHref="/sign-in" />
       <main className="flex flex-1 flex-col items-center justify-center px-4 pt-14 pb-14">
         <Suspense fallback={<SignInCard />}>

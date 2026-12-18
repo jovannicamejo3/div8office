@@ -49,7 +49,7 @@ export function SignInCard({ next }: { next?: string }) {
         <motion.div
           key="gate"
           className="flex w-full flex-col items-center"
-          initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+          initial={{ opacity: 0, y: -8, filter: "blur(4px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -12, scale: 0.97, filter: "blur(6px)" }}
           transition={{ duration: 0.45, ease: SNAP }}

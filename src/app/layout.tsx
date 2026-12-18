@@ -35,11 +35,11 @@ const themeScript = `try{var t=localStorage.getItem("d8-theme");if(t==="light"||
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${splineSans.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${splineSans.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <AmbienceProvider>{children}</AmbienceProvider>
         <RegisterServiceWorker />
       </body>

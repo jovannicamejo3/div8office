@@ -131,7 +131,7 @@ export function SkyBackground({ storm = false, theme, still = false }: Props) {
   }, [storm, theme, still]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:strict]">
       <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_-8%,rgba(255,130,0,.22),transparent_70%),radial-gradient(40%_60%_at_50%_0,rgba(255,255,255,.05),transparent_70%)]" />
       <div className="absolute inset-x-0 -top-[10%] h-[80vh] bg-[repeating-conic-gradient(from_170deg_at_50%_-10%,transparent_0_3deg,rgba(255,170,80,.05)_3deg_5deg,transparent_5deg_9deg)] [mask-image:radial-gradient(70%_90%_at_50%_0,#000,transparent_75%)] light:opacity-60" />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

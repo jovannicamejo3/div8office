@@ -10,7 +10,7 @@ import { signOut } from "./actions";
 // key back to /sign-in.
 export default function PortalLayout({ children }: LayoutProps<"/">) {
   return (
-    <div id={APP_ROOT_ID} className="relative z-10 flex min-h-dvh flex-col">
+    <div id={APP_ROOT_ID} className="relative z-10 flex flex-1 flex-col">
       <TopBar menu={<SideMenu signOutAction={signOut} />} />
       <main className="mx-auto w-full max-w-[1180px] flex-1 px-[max(4vw,16px)] pt-7 pb-16">{children}</main>
       <SiteFooter />

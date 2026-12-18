@@ -49,14 +49,18 @@
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
+/* The page ends at the footer: no rubber-band overscroll into empty sky
+   (iPhone/iPad Safari, Mac trackpads), and only the body sets the height. */
 html {
   background: var(--bg);
+  overscroll-behavior-y: none;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
+  overscroll-behavior-y: none;
   transition: background-color 0.4s, color 0.3s;
 }
 
