@@ -137,8 +137,12 @@ src/
     (portal)/                 signed-in shell: TopBar (SideMenu + ProfileMenu), page transition
       page.tsx                home screen
       jobs/                   Jobs / Calendar + add-job form; jobs/[id] job page
+      sign-offs/              sign-off sheets: job list; [jobId] builder, Unsigned, History, Job setup
       [tool]/page.tsx         placeholder page for each page that isn't built yet
       actions.ts              sign out
+    s/[token], v/[token]      public GC signing page and view-only link (token is the access)
+    api/signoffs/             open pixel (public), staff PDF redirect
+    api/cron/signoff-reminders  weekday schedule (CRON_SECRET): reminders, deemed acceptance
     robots.ts, manifest.ts
   components/                 see the table above
   lib/
@@ -146,6 +150,9 @@ src/
     supabase/admin.ts         server-only Supabase client (secret key)
     tools.ts                  the single list of pages
     data.ts, types.ts, dates.ts     queries, types, calendar-date helpers
+    signoffs/                 sign-off sheets: model, rules (pure, tested), business-days,
+                              view (PaperModel), data, finalize (sign and lock), pdf, tokens,
+                              links, messaging (Resend/Twilio), job-setup-csv
 scripts/create-key.mjs        create a staff key (prints it once)
 supabase/migrations/          SQL migrations (the source of truth for the schema)
 supabase/snippets/            SQL for the Supabase SQL Editor (create an access key)
@@ -168,6 +175,8 @@ docs/design/                  design brief + prototype
 - **Checking sessions:**
   - `src/proxy.ts` verifies the cookie's signature and expiry on every request without a database
     call. Pages redirect to `/sign-in?next=…`, and `/api/*` gets a 401.
+  - Public prefixes (`PUBLIC_PREFIXES`): `/s/`, `/v/`, `/api/signoffs/open/`, `/api/cron/`. Those
+    routes check their own token or `CRON_SECRET`.
   - It lets `/sign-in` through always; the sign-in page itself redirects people who are
     already signed in. Don't move that redirect into the proxy: it breaks Next's prefetch of the page.
   - **Every page, action and route that touches data must call `requireSession()`**
@@ -187,13 +196,36 @@ docs/design/                  design brief + prototype
   on with no policies, so only the server's secret key can read them.
 - `20261218024440_job_schedule.sql`: `jobs.start_date`, `end_date`, `crew` for the calendar.
   `getJobs()` works without it (`scheduleReady: false`, and the calendar shows "coming soon").
+- `20261218220751_signoff_sheets.sql`: job setup (`buildings`, `floors`, `rooms`, `openings`,
+  `plan_sheets`, `plan_sheet_rooms`), versioned `signoff_terms` and `signoff_templates`, `sheets`,
+  `sheet_issues`, `sheet_marks`, `signatures`, `sign_links`, `sheet_events`, `sheet_shares`,
+  `audit_log`, and the private Storage buckets `plan-sheets`, `signoff-photos`, `signoff-pdfs`.
 - Schema changes go in a new migration file. Never edit an applied migration.
+
+## Sign-off sheets
+
+- **Rules live in `src/lib/signoffs/rules.ts` and `business-days.ts`** and are unit-tested
+  (`tests/signoffs/`). An unchecked checklist item needs a linked issue with details, or signing is
+  blocked (client and server). Deemed accepted = after the 5th business day (weekends and US
+  federal holidays as observed skipped); reminders on business days 2 and 4.
+- **Locking:** signing stores the signature, prints the PDF, stores it with its SHA-256, then sets
+  `locked_at` in one update. Database triggers refuse any change to a locked sheet or its
+  issues, marks and signatures. A fix is a new sheet (`supersedes_sheet_id`); a GC dispute starts
+  a punch sheet (`source_sheet_id`).
+- **One renderer:** `<SheetPaper>` (816px wide) is the builder preview, the GC page and the PDF
+  (headless Chromium prints its HTML as one continuous page), so marks land in the same place.
+- **Links:** tokens are `<uuid>.<HMAC(SIGNOFF_LINK_SECRET, purpose:id)>` for `sign`, `view` and
+  `open`. Only SHA-256(token) is stored. Each public page and action re-checks the token.
+- **Templates and terms are versioned rows.** To change wording, insert a new version and mark it
+  current; old sheets keep the version they were made with. Terms v1 is marked DRAFT.
 
 ## Environment (`.env.local`, all server-only)
 
 `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SESSION_SECRET` (32+ random characters) and
 `ACCESS_KEY_PEPPER`. Changing the pepper invalidates every key; changing the session secret signs
-everyone out. See `.env.example`.
+everyone out. Sign-offs add `SIGNOFF_LINK_SECRET`, `APP_URL`, `CRON_SECRET`, Resend
+(`RESEND_API_KEY`, `RESEND_FROM`, `OFFICE_EMAIL`), Twilio (`TWILIO_ENABLED` and its keys) and,
+locally, `CHROMIUM_PATH`. See `.env.example` and the README.
 
 ## Commands
 
@@ -201,6 +233,7 @@ everyone out. See `.env.example`.
 npm run dev      # http://localhost:3000
 npm run build    # production build (also type-checks)
 npm run lint
+npm test         # vitest (tests/); set TEST_DATABASE_URL to also run the DB lock tests
 ```
 
 ## Supabase project and CLI
@@ -222,7 +255,7 @@ npm run lint
 2. **Admin page for keys:** create a key per person, email it with Resend (`RESEND_API_KEY`),
    list and revoke keys. Admin keys have `access_keys.is_admin`.
 3. **Tools, one at a time:**
-   - Sign-offs: GC/client sign-off links at `/s/[token]`, which need their own public path in the proxy.
+   - Sign-offs (done): `/sign-offs`, GC links at `/s/[token]` and `/v/[token]` (public prefixes in `src/proxy.ts`).
    - Daily logs, Job photos (Supabase Storage), Punch lists.
    - Leads, Estimate calculator, Site visits.
    - Job chats, Documents, ADP sign-off sheets, Account.

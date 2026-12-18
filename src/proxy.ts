@@ -6,6 +6,9 @@ import { SESSION_COOKIE, verifySessionCookie } from "@/lib/auth/cookie";
 // before sign-in are open (see the matcher). Server code re-checks the
 // session in Supabase (requireSession), so this is the first gate, not the only one.
 const PUBLIC_PATHS = ["/sign-in"];
+// Sign-off links for GCs and clients: the unguessable token is the access,
+// and each page and route checks it. The schedule route checks CRON_SECRET.
+const PUBLIC_PREFIXES = ["/s/", "/v/", "/api/signoffs/open/", "/api/cron/"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -17,6 +20,7 @@ export function proxy(request: NextRequest) {
   // dashboard (it checks the session in Supabase). Redirecting it here would
   // also redirect Next's background prefetch of the page, which breaks.
   if (PUBLIC_PATHS.includes(pathname)) return NextResponse.next();
+  if (PUBLIC_PREFIXES.some((p) => pathname.startsWith(p))) return NextResponse.next();
 
   if (signedIn) return NextResponse.next();
 
