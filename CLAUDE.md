@@ -141,9 +141,9 @@ docs/design/                  design brief + prototype
 
 ## Data model (`supabase/migrations/`)
 
-- `20261217000000_init.sql`: `companies`, `contacts`, `jobs`, `leads` (plus a `staff` table and
+- `20261218011514_init.sql`: `companies`, `contacts`, `jobs`, `leads` (plus a `staff` table and
   `is_staff()` from the earlier Supabase Auth design, now unused). RLS is on.
-- `20261218000000_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
+- `20261218011531_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
   on with no policies, so only the server's secret key can read them.
 - Schema changes go in a new migration file. Never edit an applied migration.
 
@@ -160,6 +160,19 @@ npm run dev      # http://localhost:3000
 npm run build    # production build (also type-checks)
 npm run lint
 ```
+
+## Supabase project and CLI
+
+- Hosted project **div8office**, ref `wumaicjyoednovuwtocg`, URL `https://wumaicjyoednovuwtocg.supabase.co`.
+- The Supabase CLI is a dev dependency (`npx supabase …`). `supabase/config.jsonc` (from
+  `supabase init`) holds project settings; `supabase/migrations/` is the schema's source of truth.
+- New schema changes: `npx supabase migration new <name>`, write the SQL, then apply to the hosted
+  project only after the owner's OK (`npx supabase db push --dry-run`, then `--yes --remote`, or the
+  Supabase MCP connector's `apply_migration` from a cloud session).
+- Cloud (Claude Code on the web) sessions can't reach supabase.com or Postgres directly; there, use
+  the Supabase MCP connector (`https://mcp.supabase.com/mcp?project_ref=wumaicjyoednovuwtocg`).
+- The app doesn't use the publishable key, Supabase Auth or a browser client. That's on purpose:
+  see "Access keys and sessions".
 
 ## Roadmap
 
