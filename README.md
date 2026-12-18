@@ -13,16 +13,17 @@ The private staff portal for Division Eight Windows & Doors. Staff sign in with 
      ```bash
      node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
      ```
-3. Apply every file in `supabase/migrations/` in order (`npx supabase db push`, or paste each
-   into the Supabase SQL Editor).
-4. Create your own key, then sign in at http://localhost:3000 with it:
+3. Apply the migrations in `supabase/migrations/`, oldest first: `npx supabase db push` (after
+   `npx supabase link --project-ref wumaicjyoednovuwtocg`), or paste each file into the Supabase SQL
+   Editor in filename order. The hosted div8office project already has all of them.
+4. Create your own key. It is printed once, so save it:
    ```bash
    node --env-file=.env.local scripts/create-key.mjs "Your Name" you@example.com --admin
    ```
-5. `npm run dev`
+5. `npm run dev`, then sign in at http://localhost:3000 with that key.
 
-No terminal? Create keys in the Supabase SQL Editor with `supabase/snippets/create-access-key.sql`
-(the pepper in it must match `ACCESS_KEY_PEPPER` in Vercel exactly).
+No terminal? Create keys in the Supabase SQL Editor with `supabase/snippets/create-access-key.sql`.
+The pepper in it must match `ACCESS_KEY_PEPPER` exactly, in `.env.local` and in Vercel once deployed.
 
 To revoke a key, set `revoked_at` on its row in `access_keys`. It stops working immediately.
 
