@@ -33,4 +33,18 @@ export type Job = {
   status: JobStatus;
   created_at: string;
   gc: { id: string; name: string } | null;
+  /** YYYY-MM-DD, or null. Null when the schedule migration isn't applied. */
+  start_date: string | null;
+  end_date: string | null;
+  crew: string | null;
+  notes?: string | null;
+};
+
+/** Jobs still in play (shown in the home Jobs list). */
+export const ACTIVE_STATUSES: JobStatus[] = ["bidding", "awarded", "in_progress", "punch_list", "on_hold"];
+
+export type JobsResult = {
+  jobs: Job[];
+  /** False until supabase/migrations/*_job_schedule.sql is applied to the database. */
+  scheduleReady: boolean;
 };

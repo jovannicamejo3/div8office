@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { TOOLS, matchesTool } from "@/lib/tools";
-import { AmbienceButtons, useAmbience } from "./ambience";
 import { Button } from "./button";
 import { UiIcon } from "./icons";
 import { ThemedLogo } from "./logo";
@@ -25,7 +24,6 @@ export function SideMenu({ signOutAction }: { signOutAction: () => Promise<void>
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const router = useRouter();
-  const { toast } = useAmbience();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -109,13 +107,11 @@ export function SideMenu({ signOutAction }: { signOutAction: () => Promise<void>
         aria-expanded={open}
         aria-controls="d8-menu"
         aria-keyshortcuts="M"
-        className="flex h-10 items-center gap-2 rounded-[11px] border border-field-line bg-field px-3 text-sm font-semibold text-ink transition-[transform,border-color] duration-150 hover:border-brand/60 active:scale-95"
+        aria-label="Open menu (M)"
+        title="Menu (M)"
+        className="icon-btn !border-transparent !bg-transparent hover:!bg-[color-mix(in_srgb,var(--ink)_8%,transparent)]"
       >
-        <span className="size-4">
-          <UiIcon name="menu" strokeWidth={2} />
-        </span>
-        Menu
-        <kbd className="hidden sm:inline">M</kbd>
+        <UiIcon name="menu" strokeWidth={2} />
       </button>
 
       {mounted &&
@@ -188,10 +184,6 @@ export function SideMenu({ signOutAction }: { signOutAction: () => Promise<void>
                   {matches.length === 0 && <p className="text-center text-mute">No tool matches that.</p>}
 
                   <div className="mt-7 flex flex-wrap justify-center gap-2.5 border-t border-line pt-6">
-                    <AmbienceButtons size="lg" />
-                    <Button variant="secondary" onClick={() => toast("Press M for the menu, / to search, numbers to jump")}>
-                      Guide
-                    </Button>
                     <form action={signOutAction}>
                       <Button type="submit" variant="secondary">
                         Sign out

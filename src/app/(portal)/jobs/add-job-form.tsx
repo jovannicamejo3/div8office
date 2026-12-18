@@ -5,7 +5,7 @@ import { Button } from "@/components/button";
 import { JOB_STATUSES, JOB_STATUS_LABELS } from "@/lib/types";
 import { addJob, type AddJobState } from "./actions";
 
-export function AddJobForm({ gcNames }: { gcNames: string[] }) {
+export function AddJobForm({ gcNames, scheduleReady }: { gcNames: string[]; scheduleReady: boolean }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<AddJobState, FormData>(
     async (prev, formData) => {
@@ -59,6 +59,22 @@ export function AddJobForm({ gcNames }: { gcNames: string[] }) {
           </select>
         </label>
       </div>
+      {scheduleReady && (
+        <div className="grid gap-4 sm:grid-cols-3">
+          <label className="block">
+            <span className="text-sm font-medium text-ink">Start date</span>
+            <input name="start_date" type="date" className="input mt-1" />
+          </label>
+          <label className="block">
+            <span className="text-sm font-medium text-ink">End date</span>
+            <input name="end_date" type="date" className="input mt-1" />
+          </label>
+          <label className="block">
+            <span className="text-sm font-medium text-ink">Crew</span>
+            <input name="crew" autoComplete="off" className="input mt-1" placeholder="Install crew A" />
+          </label>
+        </div>
+      )}
       {state.error && (
         <p role="alert" className="text-sm font-medium text-red-400 light:text-red-700">
           {state.error}
