@@ -5,7 +5,10 @@ import { createHmac } from "node:crypto";
 // without dashes or the D8 prefix; normalizeKey() reduces all of that to the
 // 12 characters that are hashed.
 export function normalizeKey(input: string): string | null {
-  const chars = input.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^D8/, "");
+  let chars = input.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  // Drop the D8 prefix only from a full 14-character key: the 12 key
+  // characters themselves may start with D8.
+  if (chars.length === 14 && chars.startsWith("D8")) chars = chars.slice(2);
   return /^[A-Z0-9]{12}$/.test(chars) ? chars : null;
 }
 

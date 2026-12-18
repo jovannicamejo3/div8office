@@ -10,9 +10,15 @@ export type KeyInputHandle = {
   focusIncomplete: () => void;
 };
 
-/** Strip everything but letters and digits, uppercase, and drop a leading D8. */
+/**
+ * Uppercase and keep only letters and digits. A leading D8 is dropped only
+ * when the text is a whole key with its prefix (14 characters, e.g. a pasted
+ * "D8-XXXX-XXXX-XXXX"): a key's own characters can also start with D8, in any
+ * of the three groups, and must be kept.
+ */
 export function cleanKey(raw: string) {
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^D8/, "");
+  const chars = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return chars.length >= 14 && chars.startsWith("D8") ? chars.slice(2) : chars;
 }
 
 export function isKeyComplete(parts: KeyParts) {
