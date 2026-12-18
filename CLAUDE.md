@@ -175,7 +175,7 @@ docs/design/                  design brief + prototype
   `is_staff()` from the earlier Supabase Auth design, now unused). RLS is on.
 - `20261218011531_access_keys.sql`: `access_keys`, `portal_sessions`, `sign_in_attempts`. RLS is
   on with no policies, so only the server's secret key can read them.
-- `20261218022858_job_schedule.sql`: `jobs.start_date`, `end_date`, `crew` for the calendar.
+- `20261218024440_job_schedule.sql`: `jobs.start_date`, `end_date`, `crew` for the calendar.
   `getJobs()` works without it (`scheduleReady: false`, and the calendar shows "coming soon").
 - Schema changes go in a new migration file. Never edit an applied migration.
 
