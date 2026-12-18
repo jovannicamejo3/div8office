@@ -161,6 +161,19 @@ npm run build    # production build (also type-checks)
 npm run lint
 ```
 
+## Supabase project and CLI
+
+- Hosted project **div8office**, ref `wumaicjyoednovuwtocg`, URL `https://wumaicjyoednovuwtocg.supabase.co`.
+- The Supabase CLI is a dev dependency (`npx supabase …`). `supabase/config.jsonc` (from
+  `supabase init`) holds project settings; `supabase/migrations/` is the schema's source of truth.
+- New schema changes: `npx supabase migration new <name>`, write the SQL, then apply to the hosted
+  project only after the owner's OK (`npx supabase db push --dry-run`, then `--yes --remote`, or the
+  Supabase MCP connector's `apply_migration` from a cloud session).
+- Cloud (Claude Code on the web) sessions can't reach supabase.com or Postgres directly; there, use
+  the Supabase MCP connector (`https://mcp.supabase.com/mcp?project_ref=wumaicjyoednovuwtocg`).
+- The app doesn't use the publishable key, Supabase Auth or a browser client. That's on purpose:
+  see "Access keys and sessions".
+
 ## Roadmap
 
 1. **Shell** (done): key sign-in, sidebar, dashboard, placeholder tools. Jobs list and add job work.
